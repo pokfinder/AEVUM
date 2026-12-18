@@ -5,6 +5,10 @@ const path = require('node:path');
 const A = require('./src/world');
 const print = require('./src/print');
 const atlas = require('./src/atlas');
+const Evidence = require('./src/evidence');
+const Policy = require('./src/policy');
+const Plan = require('./src/plan');
+const report = () => Plan.markdown(Evidence, Policy.run());
 
 function station(root = __dirname) {
   const read = p => fs.readFileSync(path.join(root,p),'utf8');
@@ -54,10 +58,12 @@ function station(root = __dirname) {
     const parts = {
       desks:read('src/desks.js'),world:read('src/world.js'),atlas:read('src/atlas.js'),
       room:read('src/room.js'),style:read('src/room.css'),scene:photo?'photo':'schematic',
+      studies:read('src/studies.js'),researchStyle:read('src/studies.css'),
+      research:['evidence','policy','plan','notebook'].map(n=>read('src/'+n+'.js')).join('\n'),
       photo:photo?'url("'+photo+'")':'none',
       seed:JSON.stringify(source).replaceAll('<','\\u003c')
     };
-    return read('src/receiver.html').replace(/\/\*@([a-z]+)\*\//g,(_,key)=>{
+    return read('src/receiver.html').replace(/\/\*@([a-zA-Z]+)\*\//g,(_,key)=>{
       if(!Object.hasOwn(parts,key)) throw Error('Unknown radio component: '+key);
       return parts[key];
     });
@@ -70,6 +76,10 @@ function run(args) {
   const radio = station();
   if (rest.length || (cmd !== 'send' && line !== undefined)) throw Error('Use one command and quote the entire signal.');
   switch (cmd) {
+    case 'research':
+      fs.writeFileSync(path.join(__dirname,'RESEARCH.md'),report());
+      console.log('Updated RESEARCH.md from the public evidence and local policy tests.');
+      break;
     case 'send':
       console.log(print.dispatch(radio.send(line)));
       break;
@@ -78,6 +88,8 @@ function run(args) {
       console.log('Regenerated the atlas, codebook and reports from the radio record.');
       break;
     case 'check':
+      if(fs.readFileSync(path.join(__dirname,'RESEARCH.md'),'utf8')!==report())
+        throw Error('RESEARCH.md is out of date. Run node radio.js research.');
       console.log('Verified '+radio.check().world.serial+' signals.');
       break;
     case 'show':
@@ -88,7 +100,7 @@ function run(args) {
       console.log('Open AEVUM-Radio.html in a browser. All changes stay in this local copy.');
       break;
     default:
-      throw Error('Use node radio.js show | check | build | preview | send "WHITE.TURN".');
+      throw Error('Use node radio.js show | check | research | build | preview | send "WHITE.TURN".');
   }
 }
 if (require.main === module) {

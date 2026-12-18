@@ -41,15 +41,16 @@ function portrait(a) {
   const pos=pct((desk.x-67)/(1536-134))+' '+pct((desk.y-67)/(1024-134));
   return `<span aria-hidden="true" style="background-position:${pos}" class="portrait ${a.born?'guest':''}">${emblem(D.number(A,a))}</span>`;
 }
-function buildFloor(){
-  if($('floor').querySelector?.('.pin')) return;
-  $('floor').innerHTML='<div class="scene">'+D.floor.map(i=>{
-    const d=D.stations[i],a=w.people[i];
+function buildFloor(research=false){
+  const floor=$(research?'researchFloor':'floor');
+  if(floor.querySelector?.('.pin')) return;
+  floor.innerHTML='<div class="scene">'+D.floor.map(i=>{
+    const d=D.stations[i],role=research?Evidence.roles[i]:w.people[i].role;
     const style='--x:'+pct(d.x/1536)+';--y:'+(d.row?'59%':'18%');
-    return `<button class="pin ${d.row?'near':'far'}" style="${style}" data-action="desk" data-value="${i}"
-      aria-label="${d.name}, ${a.role}, desk ${deskNo(i)}">
-      <span class="symbol">${emblem(i)}</span><span class="nameplate">${a.name}</span>
-      <span class="trade">${a.role}</span></button>`;
+    return `<button class="pin ${d.row?'near':'far'}" style="${style}" data-action="${research?'agent':'desk'}" data-value="${i}"
+      aria-label="${d.name}, ${role}, desk ${deskNo(i)}">
+      <span class="symbol">${emblem(i)}</span><span class="nameplate">${d.name}</span>
+      <span class="trade">${role}</span></button>`;
   }).join('')+'</div>';
 }
 function openDesk(index) {
@@ -115,7 +116,7 @@ function transfers(a,all=false) {
 }
 function showDesk() {
   const a=w.people[selection],i=D.number(A,a),d=D.stations[i],n=a.memory.at(-1);
-  for(const el of document.querySelectorAll('.pin,.station')) {
+  for(const el of document.querySelectorAll('#floor .pin,.station')) {
     const chosen=Number(el.dataset.value??el.dataset.id)===i;
     el.setAttribute('aria-pressed',String(chosen));
   }

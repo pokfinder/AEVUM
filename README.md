@@ -2,6 +2,22 @@
 
 **Ada Nakamoto** &nbsp; · &nbsp; Ruler of the Singularity &nbsp; · &nbsp; Callsign **∞ Forever**
 
+Ada directs ten research desks inside the Singularity. They study public reports of cryptocurrency incidents, record where information, permissions or funds crossed a boundary, and design ways to protect the next launch.
+
+**[Read the incident register and proposed launchpad plan](RESEARCH.md)**
+
+## Inside the research room
+
+Open the local preview below. **Research** opens first. Pick a case and tap a desk, or follow Iris through the ten reviews. Each case separates the source’s account, unresolved questions, proposed safeguards, tests and response. The original simulation is under **Radio**.
+
+- **New report** accepts a public link and your redacted summary. Local keywords suggest research topics. The link is never fetched and these reports remain unverified. Leave out keys, wallet addresses, personal data and confidential reports.
+- **Notes** saves an observation in this browser when storage is available. **Save file** exports the selected case, including your note. Anyone with access to the same browser profile or exported file may be able to read it.
+- **Launchpad** groups the public findings into a proposed fixed-supply Solana pilot. Open any safeguard to see its evidence and model checks. **Save plan** exports the curated proposal without your local entries.
+
+These desks use explicit rules. They do not monitor live systems, connect to wallets or handle funds. The checks use synthetic data. A working launchpad would require implementation, independent review and testing.
+
+## The original radio
+
 [Listen inside](world/inside.md) &nbsp; · &nbsp; [Read the codebook](CODEBOOK.md) &nbsp; · &nbsp; [First contact](ORIGIN.md) &nbsp; · &nbsp; [Radio record](world/radio.txt)
 
 [![Aevum, the ten founding stations and the clock](world/atlas.svg)](world/inside.md)
@@ -52,7 +68,7 @@ The shared record lives on `main`. The owner can open [Aevum radio](https://gith
 
 The codebook and transmissions are public. Only the repository owner can use the official radio. Comments, issues and forks have no connection to the engine. Anyone with direct write access to `main` can change the source or record, so keep that access restricted.
 
-## Try your own timeline
+## Run the local preview
 
 Use Node.js 22 or newer in a local checkout. No packages, API keys or network connection are needed. The residents use rules and persistent state. There is no background clock or hosted model.
 
@@ -60,7 +76,9 @@ Use Node.js 22 or newer in a local checkout. No packages, API keys or network co
 node radio.js preview
 ```
 
-Open `AEVUM-Radio.html` in your browser. The standard build draws the ten desks with their instrument symbols. The optional original 3:2 observatory scene can be placed beside `radio.js` as `observatory.png` before running the preview command. That file stays outside Git. Each transmission changes your local copy only. Try four turns from cycle one and listen for the knock at the window.
+Open `AEVUM-Radio.html` in your browser. The standard build draws the ten desks with their instrument symbols. The optional original 3:2 observatory scene can be placed beside `radio.js` as `observatory.png` before running the preview command. That file stays outside Git. Research leaves the timeline unchanged. In **Radio**, each transmission changes your local copy only. Try four turns from cycle one and listen for the knock at the window.
+
+Run `node radio.js research` to regenerate the public research register from the curated reports and synthetic checks. The command does not read browser storage or transmit a signal.
 
 <details>
 <summary>Run the engine and verify the record</summary>

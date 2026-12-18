@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; base-uri 'none'; form-action 'none'">
-<title>AEVUM · The Observatory</title>
+<title>AEVUM · Crypto Security Observatory</title>
 <style>
 :root{--bg:#090e13;--panel:#10161a;--cream:#f5ead6;--gold:#edc68d;--muted:#adb6ba;--rule:#343635;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--serif:Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
@@ -104,6 +104,7 @@ footer{flex-wrap:wrap;gap:0}
 @media(prefers-reduced-motion:no-preference){#voice{animation:receive .35s ease-out}@keyframes receive{from{opacity:.25}to{opacity:1}}}
 :root{--scene:/*@photo*/}
 /*@style*/
+/*@researchStyle*/
 </style>
 </head>
 <body class="/*@scene*/">
@@ -132,13 +133,42 @@ footer{flex-wrap:wrap;gap:0}
     </svg>
     AEVUM
   </div>
-  <nav aria-label="Radio">
-    <button id="mode" data-action="mode">Atlas</button>
-    <button data-action="book">Codebook</button>
-    <button data-action="history">History</button>
+  <nav id="primary" aria-label="Observatory">
+    <button id="casesTab" data-action="section" data-value="cases">Research</button>
+    <button id="planTab" data-action="section" data-value="plan">Launchpad</button>
+    <button id="radioTab" data-action="section" data-value="radio">Radio</button>
   </nav>
 </header>
-<main>
+<main id="cases">
+  <div class="mast studybar">
+    <h1>Crypto security</h1>
+    <div class="fileswitch">
+      <select id="casePicker" aria-label="Study a case"></select>
+      <button class="lined" data-action="addStudy">New report</button>
+    </div>
+  </div>
+  <div class="deck">
+    <section class="theatre" aria-label="Ada’s research team">
+      <div id="researchFloor" role="group" aria-label="Choose a research desk"></div>
+      <div id="assignment">
+        <div><div class="source"><span class="infinity">∞</span> Ada Nakamoto <code>01.04.01</code></div>
+          <blockquote id="objective"></blockquote></div>
+      </div>
+    </section>
+    <section id="researchDesk" class="console" aria-live="polite" aria-label="Selected research desk"></section>
+  </div>
+  <div class="between researchTitle"><h2>Research log</h2>
+    <div class="tools"><button data-action="note">Notes</button><button data-action="exportCase">Save file</button></div>
+  </div>
+  <div id="researchLog"></div>
+</main>
+<main id="plan" hidden></main>
+<footer id="studyFooter"><span id="privacyLine"></span><button data-action="scope">How it works</button></footer>
+<main id="radio" hidden>
+  <div class="between radio-options"><span class="label">Radio simulation</span>
+    <nav aria-label="Radio"><button id="mode" data-action="mode">Atlas</button>
+    <button data-action="book">Codebook</button><button data-action="history">History</button></nav>
+  </div>
   <div class="mast">
     <h1 id="heading">The Observatory</h1>
     <div class="watch"><span id="weather"></span><span id="cycle"></span>
@@ -167,7 +197,7 @@ footer{flex-wrap:wrap;gap:0}
   <div id="section-title" class="between"><h2>The circle <span class="micro" id="total"></span></h2><div class="tools"><button data-action="ledger">Handoffs</button><button data-action="gate">Arrivals</button></div></div>
   <div id="reports"></div>
 </main>
-<footer><span id="local"></span><button data-action="reset">Reset local copy</button></footer>
+<footer id="radioFooter" hidden><span id="local"></span><button data-action="reset">Reset local copy</button></footer>
 <noscript>Open this copy in a browser with JavaScript to listen on 01.04.01.</noscript>
 </div>
 <dialog id="modal" aria-labelledby="title"><div class="d-head between"><h2 id="title"></h2><button id="close" data-action="close" aria-label="Close">×</button></div><div id="sheet"></div></dialog>
@@ -175,6 +205,7 @@ footer{flex-wrap:wrap;gap:0}
 /*@desks*/
 /*@world*/
 /*@atlas*/
+/*@research*/
 const seed = /*@seed*/;
 
 'use strict';
@@ -369,7 +400,9 @@ document.addEventListener('keydown',event=>{
     event.preventDefault(); openDesk(station.dataset.id);
   }
 });
+/*@studies*/
 draw();
+Studies.start();
 </script>
 </body>
 </html>

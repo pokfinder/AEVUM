@@ -169,3 +169,75 @@ test('a changed assignment is sent once, restored and undone with the prior rece
   restored.run('commands.undo()');
   assert.equal(restored.run('JSON.stringify(w.watch)'),history);
 });
+
+test('all research desks, protective rules and plan work without advancing the radio',()=>{
+  const {run,element}=receiver();
+  const before=run('source');
+  assert.equal(element('cases').hidden,false);
+  assert.equal(element('radio').hidden,true);
+  assert.match(element('researchDesk').innerHTML,/Iris/);
+  assert.equal((element('researchFloor').innerHTML.match(/class="pin /g)||[]).length,10);
+  run('commands.pick("L02")');
+  for(const [i,[name]] of A.founders.entries()){
+    run('commands.agent('+i+')');
+    assert.ok(element('researchDesk').innerHTML.includes(name));
+  }
+  run('commands.agent(7)');
+  assert.match(element('researchDesk').innerHTML,/Launchpad requirements/);
+  run('commands.tests()');
+  assert.match(element('sheet').innerHTML,/Former reviewer/);
+  assert.doesNotMatch(element('sheet').innerHTML,/Unsupported extension/);
+  run('commands.section("plan");commands.rerun()');
+  assert.match(element('plan').innerHTML,/40 \/ 40 passed/);
+  run('commands.guard("funds")');
+  assert.match(element('sheet').innerHTML,/Eligible refund during a pause/);
+  run('commands.section("radio")');
+  assert.equal(element('radio').hidden,false);
+  assert.equal(element('plan').hidden,true);
+  assert.equal(run('source'),before);
+});
+
+test('a local study is escaped, saved, exported with its note and removable apart from the radio',()=>{
+  const book=new Map(),ui=receiver(book);
+  const before=ui.run('source');
+  const submit=(u,form)=>u.element(form).onsubmit({preventDefault(){}});
+  ui.run('commands.addStudy()');
+  ui.element('studyTitle').value='<i>Example</i>';
+  ui.element('studyFact').value='A former employee retained approval for refunds. <b>Test</b>';
+  ui.element('studyURL').value='https://example.org/report';
+  submit(ui,'addForm');
+  assert.equal(ui.element('casePicker').value,'U1');
+  assert.match(ui.element('casePicker').innerHTML,/&lt;i&gt;Example/);
+  assert.match(ui.element('researchDesk').innerHTML,/Unverified summary/);
+  assert.doesNotMatch(ui.element('researchDesk').innerHTML,/<b>Test|href="https:\/\/example/);
+  ui.run('commands.note()');
+  ui.element('noteText').value='Verify <b>this observation</b>.';
+  submit(ui,'noteForm');
+  assert.match(ui.element('researchDesk').innerHTML,/&lt;b&gt;this observation/);
+  ui.run('commands.section("plan")');
+  assert.match(ui.element('plan').innerHTML,/Unverified suggestions/);
+  assert.doesNotMatch(ui.element('plan').innerHTML,/this observation/);
+  const again=receiver(book);
+  again.run('commands.pick("U1");commands.caseFile()');
+  assert.match(again.element('sheet').innerHTML,/&lt;b&gt;this observation/);
+  assert.match(again.run('Studies.caseText()'),/this observation/);
+  assert.match(again.run('Studies.caseText()'),/Eligible refund during a pause/);
+  again.run('commands.confirmRemoval();commands.removeStudy()');
+  assert.doesNotMatch(receiver(book).element('casePicker').innerHTML,/Example/);
+  assert.equal(again.run('source'),before);
+});
+
+test('a malformed notebook stays untouched and the radio remains usable',()=>{
+  const key=require('../src/notebook').key;
+  const storage=new Map([[key,'unreadable']]);
+  const {run,element}=receiver(storage);
+  assert.match(element('privacyLine').textContent,/could not be read/);
+  run('commands.note()');
+  element('noteText').value='Temporary note.';
+  element('noteForm').onsubmit({preventDefault(){}});
+  assert.equal(storage.get(key),'unreadable');
+  assert.match(run('Studies.caseText()'),/Temporary note/);
+  const before=run('w.serial');
+  run('commands.section("radio");commands.advance()');
+  assert.equal(run('w.serial'),before+1);
+});
