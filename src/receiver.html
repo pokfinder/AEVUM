@@ -30,7 +30,7 @@ header,nav,.between,.actions,.brand{display:flex;align-items:center;gap:18px}
 header,.between{justify-content:space-between}
 header{padding:16px 0;border-bottom:1px solid var(--rule)}
 .brand{font:22px var(--serif);letter-spacing:.22em;gap:12px}
-.brand svg{width:54px}
+.brand svg{display:block;flex:none;width:88px;height:auto}
 nav{gap:28px}
 nav button{font-size:14px;color:#e1d6c3}
 h1{font:clamp(31px,3.1vw,44px)/1.13 var(--serif);letter-spacing:-.03em}
@@ -101,7 +101,7 @@ summary{cursor:pointer}
 .wrap{width:94%}.layout{gap:1.5%}.stats>div{padding:0 11%}#voice{font-size:20px}
 }
 @media(max-width:800px){
-.wrap{width:min(92%,620px)}header{padding:8px 0;gap:8px}.brand{font-size:18px;gap:7px}.brand svg{width:39px}
+.wrap{width:min(92%,620px)}header{padding:8px 0;gap:8px;flex-wrap:wrap}.brand{font-size:18px;gap:8px}.brand svg{width:68px}
 nav{gap:16px}nav button{font-size:14px}.layout{display:flex;flex-direction:column;gap:6px;padding:6px 0 17px}
 #atlas{width:min(100%,520px)}#broadcast{border:0;padding:0;width:100%}
 .status{margin-bottom:6px}#voice{font-size:21px}#address{margin:9px 0 5px}#answer{margin-top:10px;font-size:14px}
@@ -117,14 +117,36 @@ footer{flex-wrap:wrap;gap:0}
 #atlas svg>g[text-anchor=middle] text:nth-last-child(-n+2){font-size:19px}
 #sheet{padding:16px}.d-head{padding:10px 16px}.micro,.label{letter-spacing:.07em}
 }
-@media(max-width:370px){.brand svg{display:none}.actions button{padding-inline:9px}nav{gap:11px}.person{grid-template-columns:86px 1fr 9px}.person .micro{font-size:9px}.stats>div{padding-inline:9%}}
+@media(max-width:370px){.brand{font-size:16px;gap:6px;letter-spacing:.17em}.brand svg{width:58px}.actions button{padding-inline:9px}nav{gap:11px}.person{grid-template-columns:86px 1fr 9px}.person .micro{font-size:9px}.stats>div{padding-inline:9%}}
 @media(prefers-reduced-motion:no-preference){#voice{animation:receive .35s ease-out}@keyframes receive{from{opacity:.25}to{opacity:1}}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div class="brand"><svg viewBox="0 0 106 34" fill="none" stroke="#eac083" stroke-width="1.8" aria-hidden="true"><path d="M53 17C42 6 31 5 31 17S42 28 53 17S75 6 75 17S64 28 53 17M27 12L3 6 11 13 27 16M27 20L13 17 19 23 29 25M79 12L103 6 95 13 79 16M79 20L93 17 87 23 77 25"/></svg>AEVUM</div>
+  <div class="brand">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 46" role="img" aria-label="Ada Nakamoto’s winged Bitcoin insignia">
+      <defs>
+        <linearGradient id="pilot-gold" x2="0" y2="46" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#fff0c0"/><stop offset=".42" stop-color="#eac083"/>
+          <stop offset=".72" stop-color="#ffdfa0"/><stop offset="1" stop-color="#bf8b4c"/>
+        </linearGradient>
+        <path id="pilot-wing" d="M1 1Q12 6 46 13Q44 16 43.6 19L15 12Q5 9 1 1Z
+          M6 11Q12 14 43 21L42.9 26L20 21Q11 19 6 11Z
+          M14 21Q20 24 43.3 28L45 33L29 30Q19 28 14 21Z
+          M26 32Q34 34 46 35L50 40Q33 40 26 32Z"/>
+      </defs>
+      <g fill="url(#pilot-gold)">
+        <use href="#pilot-wing"/><use href="#pilot-wing" transform="translate(132 0) scale(-1 1)"/>
+        <circle cx="66" cy="24" r="19.4" fill="none" stroke="url(#pilot-gold)" stroke-width="3.2"/>
+        <path fill-rule="evenodd" d="M56 14H61V10H64V14H67V10H70V14.4C77 15.5 77 21.4 73 23.3
+          C79.3 25.2 78 32.7 70 33.6V38H67V34H64V38H61V34H56V30.5H59V17.5H56Z
+          M64 17.6V22.1H67C71.8 22.1 71.8 17.6 67 17.6Z
+          M64 25.4V30.4H67.6C73.6 30.4 73.6 25.4 67.6 25.4Z"/>
+      </g>
+    </svg>
+    AEVUM
+  </div>
   <nav aria-label="Radio"><button data-action="book">Codebook</button><button data-action="history">History</button></nav>
 </header>
 <main>
