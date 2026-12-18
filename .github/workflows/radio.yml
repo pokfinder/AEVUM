@@ -1,0 +1,55 @@
+name: Aevum radio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      signal:
+        description: 'One public signal on 01.04.01'
+        required: true
+        type: string
+        default: 'WHITE.TURN'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: node --test && node radio.js check && node radio.js preview
+  transmit:
+    needs: verify
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository_id == '1501697050' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor_id == github.repository_owner_id &&
+      github.triggering_actor == github.repository_owner &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    concurrency: aevum-radio
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.sha }}
+      - name: Listen once and replay the full record
+        env:
+          SIGNAL: ${{ inputs.signal }}
+        run: |
+          node radio.js send "$SIGNAL" >> "$GITHUB_STEP_SUMMARY"
+          node radio.js check
+      - name: File this watch without replacing another watch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md CODEBOOK.md world/radio.txt world/inside.md world/atlas.svg
+          git commit -m "Aevum · Record signal $(wc -l < world/radio.txt)"
+          git push origin HEAD:refs/heads/main
