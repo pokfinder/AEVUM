@@ -2,6 +2,7 @@
 
 // Plain Markdown keeps the shared world legible from GitHub on a phone.
 const A = require('./world');
+const D = require('./desks');
 const {pad} = A;
 const code = s => '`' + s + '`';
 const changes = entry => entry.changes.map(c => c.label + ' ' + c.before + ' → ' + c.after).join(' · ');
@@ -55,16 +56,38 @@ function dispatch(entry) {
   return lines.join('\n');
 }
 
+function desks(w) {
+  const lines=['## The ten desks',''];
+  if(!w.watch) return lines.concat('Waiting for Ada’s first watch.','');
+  lines.push('Cycle **'+pad(w.watch.cycle)+'** · '+code(w.watch.priority),'',
+    'Each row follows a desk through the last working cycle. New arrivals share their mentor’s desk. Select a name in the circle for individual decisions.','',
+    '| Desk | Instrument | Received from | Sent to |','| :-- | :-- | :-- | :-- |');
+  const list=(items,side)=>items.map(x=>x[side]+' · '+D.quantity(x.key,x.amount)).join('<br>')||'·';
+  for (const [i,desk] of D.stations.entries()) {
+    const team=w.people.filter(a=>D.number(A,a)===i);
+    const incoming=[],outgoing=[];
+    for(const a of team) {
+      const work=D.links(w,a.name);
+      incoming.push(...work.received); outgoing.push(...work.sent);
+    }
+    lines.push('| **'+desk.name+'** · '+team[0].role+' | '+desk.tool+' | '+list(incoming,'from')+
+      ' | '+list(outgoing,'to')+' |');
+  }
+  lines.push('','This watch uses fresh supplies first, then stock from earlier cycles. Overflow is the amount over the storage limit. A dot means nothing changed hands.','');
+  return lines;
+}
+
 function inside(w) {
   const lines = [
     '# Inside Aevum','',
-    '[Radio](../README.md) · [Codebook](../CODEBOOK.md) · [Roster](#the-circle) · [Gate](#the-gate) · [History](#earlier-signals)','',
+    '[Radio](../README.md) · [Codebook](../CODEBOOK.md) · [Desks](#the-ten-desks) · [Roster](#the-circle) · [Gate](#the-gate) · [History](#earlier-signals)','',
     'Clock **' + (w.still ? 'stopped' : 'running by order') + '** · ' + w.weather +
       ' · Glass **' + w.glass + '%** · ' + w.people.length + ' residents in ' + w.rooms + ' rooms','',
     '| Light | Food | Stone | Signals | Decoded | Archived |',
     '| ---: | ---: | ---: | ---: | ---: | ---: |',
     '| ' + [w.light,w.food,w.stone,w.voices,w.decoded,w.kept].join(' | ') + ' |','',
     dispatch(w.log.at(-1)),
+    ...desks(w),
     '## The gate','',
     ...A.requirements(w).map(([s,ok]) => '- [' + (ok ? 'x' : ' ') + '] ' + s),'',
     '## The circle','','Each resident keeps a first memory and the six most recent watches. Open a name to read them.',''
@@ -73,10 +96,11 @@ function inside(w) {
     lines.push('<details>','<summary><b>' + a.name + '</b> · ' + a.role + ' · ' + a.home +
       ' · ' + a.energy + '/4 stamina</summary>', '',
       (a.born ? 'Joined at cycle ' + pad(a.born) : 'Founder') + ' · ' + code(a.skill) +
-      ' · ' + a.work + ' tasks completed', '', '*' + a.bio + '*', '');
+      ' · ' + a.work + (a.work===1?' task':' tasks')+' completed', '', '*' + a.bio + '*', '',
+      '**'+D.station(A,a).tool+'** · '+D.readout(w,a)+'. '+D.station(A,a).purpose,'');
     for (const note of [...a.memory].reverse()) {
       lines.push('- ' + pad(note.cycle) + ' &nbsp; ' + code(note.actual) + ' &nbsp; ' +
-        note.report + ' (' + note.effect + ')');
+        note.report + ' (' + note.effect + ') '+note.decision);
     }
     lines.push('','</details>','');
   }

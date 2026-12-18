@@ -3,6 +3,7 @@
 // The same interpreter runs in the browser, in Node, and on the GitHub runner.
 // Its only inputs are the previous world and a sentence in 01.04.01.
 const Aevum = (() => {
+  const desks=typeof module!=='undefined' && module.exports ? require('./desks') : Desks;
   const hailing = 'Ø / ∞ / FOREVER, DO YOU COPY?';
   const founders = [
     ['Sol',   'Lamplighter', 'LIGHT.DRAW',  'Sunwell',        'Keeps a match from the last night on Earth.'],
@@ -182,13 +183,14 @@ const Aevum = (() => {
         if(!low||!w.food) return;
         const n=Math.min(4-low.energy,priority?4:2);
         w.food--; low.energy+=n;
-        return outcome(low.name+' +'+n+' stamina, −1 food',low.name+' is back on the line.');
+        return {...outcome(low.name+' +'+n+' stamina, −1 food',low.name+' is back on the line.'),
+          care:{to:low.name,amount:n}};
       }
       case 'THREAD.SEND': {
         const key=w.food<8*scale?'food':w.light<10*scale?'light':'stone';
         const n=1+bonus;
         w[key]+=n;
-        const story=w.people.length===10?
+        const story=a.name!=='Pip'?'I brought '+key+' back along the wire bridge.':w.people.length===10?
           (ready(w)?'The letter is under the door. Someone just slid it back.':'I’m keeping a letter for number eleven.'):
           (w.cycle===6?'Echo opened it. The page was blank until she touched it.':'I took the short bridge to the tower.');
         return outcome('+'+n+' '+key,story);
@@ -201,7 +203,8 @@ const Aevum = (() => {
   }
 
   function remember(a,w,result){
-    a.memory.push({cycle:w.cycle,order:result.line,actual:result.actual,report:result.text,effect:result.effect});
+    a.memory.push({cycle:w.cycle,order:result.line,actual:result.actual,report:result.text,
+      effect:result.effect,decision:result.decision||'Arrived at the gate.'});
     if(a.memory.length>6) a.memory.shift();
   }
   function brief(w) {
@@ -226,36 +229,57 @@ const Aevum = (() => {
 
   // Residents act in dependency order. An explicit assignment outranks the
   // captain’s standing duty. Someone too tired to work can decline an order.
-  function duty(w,a,cmd,record){
+  function duty(w,a,cmd,record,book){
     const direct=cmd.job&&cmd.to===a.name.toUpperCase();
     const preferred=direct?cmd.code:a.skill;
     const exhausted=!a.energy;
     const last=a.memory.at(-1);
     const limit=12*Math.ceil(w.people.length/10);
-    const options=[];
-    if(exhausted) options.push('WHITE.REST');
-    if(direct) options.push(preferred);
-    if(w.glass<65 && w.stone && w.light) options.push('GLASS.MEND');
-    if(w.light<5) options.push('LIGHT.DRAW');
-    if(w.food<6 && w.light) options.push('SEED.SOW');
+    const options=new Map();
+    function propose(code,why){ if(!options.has(code)) options.set(code,why); }
+    if(exhausted) propose('WHITE.REST','No stamina left at the start of the shift.');
+    if(direct) propose(preferred,'Ada gave this order priority.');
+    if(w.glass<65 && w.stone && w.light) propose('GLASS.MEND','The Glass fell below 65%.');
+    if(w.light<5) propose('LIGHT.DRAW','Fewer than five light remained.');
+    if(w.food<6 && w.light) propose('SEED.SOW','Fewer than six food remained.');
     // After an emergency repair a tired resident takes the next quiet watch off.
-    if(last?.actual==='GLASS.MEND' && w.glass>=90 && a.energy===1) options.push('WHITE.REST');
+    if(last?.actual==='GLASS.MEND' && w.glass>=90 && a.energy===1)
+      propose('WHITE.REST','Resting after the last repair while the Glass holds.');
     if(a.skill==='THREAD.SEND' && last?.actual==='THREAD.SEND' && a.energy===1 &&
-       w.growth && w.kept && w.cycle-w.lastArrival===4) options.push('WHITE.REST');
-    if(a.skill==='STONE.RAISE' && w.rooms>=w.people.length+2) options.push('THREAD.SEND');
-    if(a.skill==='GLASS.MEND' && w.glass>97 && a.energy<3) options.push('WHITE.REST');
-    if((a.skill==='GLASS.LISTEN'&&w.kept+w.voices+w.decoded>4) ||
-       (a.skill==='PULSE.TEND'&&w.food<limit)) options.push('THREAD.SEND');
-    if(a.skill==='RED.KEEP'&&w.voices&&!w.decoded) options.push('GLASS.READ');
-    options.push(a.skill);
-    if(a.energy<3) options.push('WHITE.REST');
-    if(w.light<limit) options.push('LIGHT.DRAW');
-    if(w.food<limit) options.push('SEED.SOW');
-    options.push('THREAD.SEND');
-    for(const code of new Set(options)){
+       w.growth && w.kept && w.cycle-w.lastArrival===4)
+      propose('WHITE.REST','Saving strength for a possible arrival next watch.');
+    if(a.skill==='STONE.RAISE' && w.rooms>=w.people.length+2)
+      propose('THREAD.SEND','Two rooms are already free, so the tools can wait.');
+    if(a.skill==='GLASS.MEND' && w.glass>97 && a.energy<3)
+      propose('WHITE.REST','The Glass is stable enough to take a break.');
+    if(a.skill==='GLASS.LISTEN'&&w.kept+w.voices+w.decoded>4)
+      propose('THREAD.SEND','The circle already has five or more voices to follow.');
+    if(a.skill==='PULSE.TEND'&&w.food<limit)
+      propose('THREAD.SEND','Protecting the food reserve for the ward.');
+    if(a.skill==='RED.KEEP'&&w.voices&&!w.decoded)
+      propose('GLASS.READ','A voice needs a name before it can enter the ledger.');
+    propose(a.skill,'Following the standing order for this desk.');
+    if(a.energy<3) propose('WHITE.REST','The first task was blocked and stamina was low.');
+    if(w.light<limit) propose('LIGHT.DRAW','The lamps needed a larger reserve.');
+    if(w.food<limit) propose('SEED.SOW','The circle needed more food in reserve.');
+    propose('THREAD.SEND','The first task was unavailable. A supply run was open.');
+    let blocked='';
+    for(const [code,why] of options){
       const result=work(w,a,code,direct&&code===preferred);
-      if(!result) continue;
-      const reply={from:a.name,line:packet(a.name,preferred),actual:code,...result};
+      if(!result){
+        if(code===preferred) blocked=({
+          'SEED.SOW':'The trays had no light.',
+          'GLASS.MEND':w.glass===100?'The Glass was already whole.':'The repair needed light and stone.',
+          'GLASS.LISTEN':!w.light?'The receiver had no power.':'The Glass was below 45%.',
+          'GLASS.READ':'No signal was waiting.',
+          'RED.KEEP':'There was no decoded name to enter.',
+          'STONE.RAISE':w.rooms>=cap?'Every room was built.':'Construction needed four stone and two light.',
+          'PULSE.TEND':!w.food?'The ward had no ration.':'No one else needed treatment.'
+        })[code]||'';
+        continue;
+      }
+      const reply={from:a.name,line:packet(a.name,preferred),actual:code,decision:blocked||why,...result};
+      book.settle(a.name,result.care);
       if(code!==preferred) reply.text=(exhausted?'Off watch. ':'Changed course. ')+reply.text;
       if(code!=='WHITE.REST'){a.energy--; a.work++;}
       remember(a,w,reply);
@@ -277,14 +301,18 @@ const Aevum = (() => {
     record.ada=cmd.job?recipient(w,cmd.to).name+', take the lead. Report back on '+cmd.code+'.':message;
     // A specialist receives the priority as well as their normal order.
     const lead=cmd.job?cmd:{code:focus,to:specialist.name.toUpperCase(),job:true};
-    for(const a of w.people) duty(w,a,lead,record);
+    const book=desks.open(w);
+    for(const a of w.people) duty(w,a,lead,record,book);
     const storage=40+2*w.people.length;
     for(const field of ['light','stone','food']) w[field]=Math.min(storage,w[field]);
+    book.settle('Overflow');
     if(ready(w)) {
       arrival(w,record);
+      book.settle('Gate');
       record.ada+=' '+record.arrival+', this window is yours.';
     }
     record.cycle=w.cycle;
+    book.close(record);
   }
 
   const metrics = w => ({residents:w.people.length,rooms:w.rooms,glass:w.glass,

@@ -28,6 +28,17 @@ Aevum is a fictional world that runs one transmission at a time. Ada reads the s
 
 [**See every reply, memory and condition for the next arrival**](world/inside.md)
 
+## The Observatory
+
+[Open the ten desks](world/inside.md#the-ten-desks) to follow the last working cycle. At first light, Sol powers Iris’s receiver. Iris passes a signal to Lyra, who separates a name from the static. Noor files it beside the sealed original. The next watch can take a different route.
+
+In the local radio, choose any agent on the floor or the atlas.
+
+- **Inspect** opens their instrument and compares Ada’s next watch with the same watch under a priority order. Both choices run on a copy.
+- **Give order** opens the radio with the agent’s specialty selected. Change the order or receiver, review the result and transmit locally.
+- **Desk log** keeps the last six watches, including a reason when an agent rests or changes course. Later arrivals share a desk with their mentor and keep separate logs.
+- **Handoffs** links each delivery to the agents who made and used it. The ledger counts fresh production first, then stored supplies. Unused supplies go to storage up to its limit. Pausing the clock or recalling a memory keeps the last working watch on display.
+
 ## Send a signal
 
 The shared record lives on `main`. The owner can open [Aevum radio](https://github.com/pokfinder/AEVUM/actions/workflows/radio.yml), select **Run workflow** on `main`, enter one signal and run it. Wait for the run to finish before sending another.
@@ -49,7 +60,7 @@ Use Node.js 22 or newer in a local checkout. No packages, API keys or network co
 node radio.js preview
 ```
 
-Open `AEVUM-Radio.html` in your browser. Choose a station to read its memories. Each transmission changes your local copy only. Try four turns from cycle one and listen for the knock at the window.
+Open `AEVUM-Radio.html` in your browser. The standard build draws the ten desks with their instrument symbols. The optional original 3:2 observatory scene can be placed beside `radio.js` as `observatory.png` before running the preview command. That file stays outside Git. Each transmission changes your local copy only. Try four turns from cycle one and listen for the knock at the window.
 
 <details>
 <summary>Run the engine and verify the record</summary>

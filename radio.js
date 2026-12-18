@@ -39,13 +39,28 @@ function station(root = __dirname) {
     save(next);
     return next.world.log.at(-1);
   }
-  function receiver() {
+  function receiver({separatePhoto=false}={}) {
     const {source} = load();
+    // An optional local copy of the private observatory scene stays outside Git.
+    const file=path.join(root,'observatory.png');
+    let photo='';
+    if(separatePhoto) photo='observatory.png';
+    else if(fs.existsSync(file)){
+      const image=fs.readFileSync(file);
+      if(image.length<24 || image.readUInt32BE(0)!==0x89504e47 ||
+         image.readUInt32BE(16)*2!==image.readUInt32BE(20)*3) throw Error('The observatory needs its 3:2 PNG.');
+      photo='data:image/png;base64,'+image.toString('base64');
+    }
     const parts = {
-      world:read('src/world.js'),atlas:read('src/atlas.js'),
+      desks:read('src/desks.js'),world:read('src/world.js'),atlas:read('src/atlas.js'),
+      room:read('src/room.js'),style:read('src/room.css'),scene:photo?'photo':'schematic',
+      photo:photo?'url("'+photo+'")':'none',
       seed:JSON.stringify(source).replaceAll('<','\\u003c')
     };
-    return read('src/receiver.html').replace(/\/\*@(world|atlas|seed)\*\//g,(_,key)=>parts[key]);
+    return read('src/receiver.html').replace(/\/\*@([a-z]+)\*\//g,(_,key)=>{
+      if(!Object.hasOwn(parts,key)) throw Error('Unknown radio component: '+key);
+      return parts[key];
+    });
   }
   return {load,save,check,send,receiver};
 }

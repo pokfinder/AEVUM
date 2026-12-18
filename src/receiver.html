@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>AEVUM · The radio of Ada Nakamoto</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; base-uri 'none'; form-action 'none'">
+<title>AEVUM · The Observatory</title>
 <style>
 :root{--bg:#090e13;--panel:#10161a;--cream:#f5ead6;--gold:#edc68d;--muted:#adb6ba;--rule:#343635;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--serif:Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--cream);font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.45 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
 h1,h2,h3,p,blockquote{margin:0;font-weight:400}
 button,input,select{color:inherit;font:inherit;border-radius:4px;min-height:44px}
 button{cursor:pointer;appearance:none;background:none;padding:0;border:none}
@@ -36,20 +36,12 @@ nav button{font-size:14px;color:#e1d6c3}
 h1{font:clamp(31px,3.1vw,44px)/1.13 var(--serif);letter-spacing:-.03em}
 h2{font:30px/1.2 var(--serif)}
 h3{font:22px/1.3 var(--serif)}
-.layout{display:grid;grid-template-columns:minmax(0,1.77fr) minmax(330px,1fr);align-items:center;gap:3%;padding:26px 0}
 #atlas svg{display:block;width:100%;height:auto}
 .station{cursor:pointer}
 .station:hover text,.station:focus-visible text{fill:white;text-decoration:underline}
 .station:focus-visible{outline:none}
-#broadcast{padding:4px 0 4px clamp(16px,3vw,42px);border-left:1px solid var(--rule)}
-.status{color:var(--gold);margin-bottom:14px}
-.status:before{display:inline-block;content:"";width:7px;height:7px;border-radius:100%;background:currentColor;margin-right:9px;vertical-align:1px}
-#address{display:block;margin:12px 0 8px;letter-spacing:.08em}
-#voice{font:22px/1.3 var(--serif);text-wrap:pretty}
 #answer{margin:12px 0 6px;border-left:2px solid #937449;padding:2px 0 2px 13px;color:#d7d5cb}
 #answer:empty,#notice:empty,#preview:empty,#hint:empty{display:none}
-#answer b{font-weight:500;color:var(--gold)}
-#notice{padding:9px;margin-top:14px;background:#28251f;color:#feedbd;font-family:var(--mono);font-size:13px}
 .actions{margin-top:22px;gap:10px;flex-wrap:wrap}
 .actions button{flex:1 0 auto}
 #hint{font-size:13px;margin-top:9px;color:var(--muted)}
@@ -97,17 +89,9 @@ summary{cursor:pointer}
 .list li{padding:9px 0;border-top:1px solid var(--rule)}
 .list li:before{content:'◇';color:var(--gold);margin-right:10px}
 .list li.met:before{content:'✓';color:#b5cfbd}
-@media(min-width:801px) and (max-width:1080px){
-.wrap{width:94%}.layout{gap:1.5%}.stats>div{padding:0 11%}#voice{font-size:20px}
-}
 @media(max-width:800px){
-.wrap{width:min(92%,620px)}header{padding:8px 0;gap:8px;flex-wrap:wrap}.brand{font-size:18px;gap:8px}.brand svg{width:68px}
-nav{gap:16px}nav button{font-size:14px}.layout{display:flex;flex-direction:column;gap:6px;padding:6px 0 17px}
-#atlas{width:min(100%,520px)}#broadcast{border:0;padding:0;width:100%}
-.status{margin-bottom:6px}#voice{font-size:21px}#address{margin:9px 0 5px}#answer{margin-top:10px;font-size:14px}
 .actions{margin-top:16px}.stats{grid-template-columns:repeat(3,1fr);row-gap:16px;padding:14px 0}
-.stats>div{padding:0 14%}.stats>div:nth-child(3n+1){padding-left:0;border:0}.stats dd{font-size:23px}
-#reports{grid-template-columns:1fr}#section-title{margin:21px 0 10px}h2{font-size:26px}
+#section-title{margin:21px 0 10px}h2{font-size:26px}
 footer{flex-wrap:wrap;gap:0}
 }
 @media(max-width:540px){
@@ -117,11 +101,12 @@ footer{flex-wrap:wrap;gap:0}
 #atlas svg>g[text-anchor=middle] text:nth-last-child(-n+2){font-size:19px}
 #sheet{padding:16px}.d-head{padding:10px 16px}.micro,.label{letter-spacing:.07em}
 }
-@media(max-width:370px){.brand{font-size:16px;gap:6px;letter-spacing:.17em}.brand svg{width:58px}.actions button{padding-inline:9px}nav{gap:11px}.person{grid-template-columns:86px 1fr 9px}.person .micro{font-size:9px}.stats>div{padding-inline:9%}}
 @media(prefers-reduced-motion:no-preference){#voice{animation:receive .35s ease-out}@keyframes receive{from{opacity:.25}to{opacity:1}}}
+:root{--scene:/*@photo*/}
+/*@style*/
 </style>
 </head>
-<body>
+<body class="/*@scene*/">
 <div class="wrap">
 <header>
   <div class="brand">
@@ -147,19 +132,39 @@ footer{flex-wrap:wrap;gap:0}
     </svg>
     AEVUM
   </div>
-  <nav aria-label="Radio"><button data-action="book">Codebook</button><button data-action="history">History</button></nav>
+  <nav aria-label="Radio">
+    <button id="mode" data-action="mode">Atlas</button>
+    <button data-action="book">Codebook</button>
+    <button data-action="history">History</button>
+  </nav>
 </header>
 <main>
-  <div class="layout">
-    <div id="atlas"></div>
-    <section id="broadcast">
-      <div id="live" aria-live="polite" aria-atomic="true"></div>
-      <div class="actions"><button class="solid" id="advance" data-action="advance">Next cycle</button><button class="lined" data-action="compose">Send code</button></div>
-      <div id="hint"></div>
+  <div class="mast">
+    <h1 id="heading">The Observatory</h1>
+    <div class="watch"><span id="weather"></span><span id="cycle"></span>
+      <button id="clock" data-action="clock" aria-label="Pause clock"></button>
+    </div>
+  </div>
+  <div class="deck">
+    <section class="theatre" aria-labelledby="heading">
+      <div id="floor" role="group" aria-label="Choose an agent’s desk"></div>
+      <div id="atlas" hidden></div>
+      <div id="broadcast">
+        <div id="live" aria-live="polite" aria-atomic="true"></div>
+        <button class="lined" data-action="compose">Send code</button>
+      </div>
+    </section>
+    <section class="console" aria-label="Selected desk">
+      <div id="desk" aria-live="polite"></div>
+      <div class="actions" id="controls">
+        <button class="solid" id="give" data-action="assign">Give order</button>
+        <button class="lined" id="advance" data-action="advance">Next cycle</button>
+      </div>
+      <div role="alert" id="hint"></div>
     </section>
   </div>
   <dl class="stats" id="stats"></dl>
-  <div id="section-title" class="between"><h2>The circle <span class="micro" id="total"></span></h2><button data-action="gate">Arrival conditions ›</button></div>
+  <div id="section-title" class="between"><h2>The circle <span class="micro" id="total"></span></h2><div class="tools"><button data-action="ledger">Handoffs</button><button data-action="gate">Arrivals</button></div></div>
   <div id="reports"></div>
 </main>
 <footer><span id="local"></span><button data-action="reset">Reset local copy</button></footer>
@@ -167,6 +172,7 @@ footer{flex-wrap:wrap;gap:0}
 </div>
 <dialog id="modal" aria-labelledby="title"><div class="d-head between"><h2 id="title"></h2><button id="close" data-action="close" aria-label="Close">×</button></div><div id="sheet"></div></dialog>
 <script>
+/*@desks*/
 /*@world*/
 /*@atlas*/
 const seed = /*@seed*/;
@@ -190,20 +196,13 @@ function panel(title,content) {
 }
 const button=(action,txt,kind='lined',value='')=>`<button class="${kind}" data-action="${action}" data-value="${value}">${txt}</button>`;
 const words=(person,code)=>A.packet(person,code);
+/*@room*/
 function draw() {
   const last=w.log.at(-1);
   const lead=last.arrival ? last.replies.at(-1) : last.replies.find(r=>r.line===last.intent) || last.replies[0];
   $('atlas').innerHTML=atlas(A,w,true);
   for(const el of document.querySelectorAll('.founder')) el.classList.toggle('long',el.textContent.length>7);
-  $('live').innerHTML=`<div class="status label">Local radio &nbsp; / &nbsp; ${w.still?'Clock stopped':w.weather} &nbsp; / &nbsp; ${pad(w.cycle)}</div>
-    <h1>Ada Nakamoto</h1><span class="micro">Ruler of the Singularity</span>
-    <code id="address">${last.intent||last.line}</code>
-    <blockquote id="voice">“${last.ada}”</blockquote>
-    <div id="answer">${lead?'<b>'+lead.from+'</b> &nbsp; '+lead.text:''}</div>
-    <div id="notice">${last.arrival?last.arrival+' has joined as '+w.people.at(-1).role+'.':''}</div>`;
-  $('advance').textContent=w.still?'Wake clock':'Next cycle  →';
-  $('hint').className='';
-  $('hint').textContent= w.still?'Wake the clock before the next cycle.': 'Select a name to hear their memories.';
+  showWatch(last,lead);
   $('stats').innerHTML=['residents','rooms','glass','light','food','stone'].map(k=>{
     const field=last.changes.find(c=>c.label===k);
     const diff=field?field.after-field.before:0;
@@ -213,11 +212,11 @@ function draw() {
   $('total').textContent=' / '+w.people.length;
   $('reports').innerHTML=w.people.map((a,i)=>{
     const note=a.memory.at(-1);
-    return button('person',`<div><strong>${a.name}</strong><span class="micro">${a.role}</span></div>
+    return button('person',`<div class="resident"><strong>${a.name}</strong><span class="micro">${a.role}</span></div>
       <div><code>${note?.actual||a.skill}</code><p>${note?.report||a.bio}</p>
-      <small>${note?pad(note.cycle)+' · '+note.effect:a.home}</small></div><span class="chevron">›</span>`,'person',i);
+      <small>${note?pad(note.cycle)+' · '+note.effect:a.home}</small></div><span class="chevron">${emblem(Desks.number(A,a))}</span>`,'person',i);
   }).join('');
-  $('local').textContent=(persistent?'Saved in this browser.':'Session only.')+' This copy cannot change GitHub.';
+  $('local').textContent=(persistent?'Saved in this browser.':'Session only.')+' Local simulation · Official radio unchanged.';
 }
 function save() {
   try { localStorage.setItem(radioKey,source); persistent=true; } catch { persistent=false; }
@@ -228,10 +227,11 @@ function send(raw) {
   try {
     const line=A.parse(w,raw).line+'\n';
     if(w.serial>=5000 || source.length+line.length>300000) throw Error('Record full. Save the record and reset the local copy.');
-    A.transmit(w,raw);
+    const action=A.transmit(w,raw);
+    follow(action);
     source+=line;
     save();
-    if (window.scrollY>100) $('broadcast').scrollIntoView({block:'center'});
+    if (window.scrollY>100) revealDesk();
   } catch(e) {
     const area=modal.open?$('preview'):$('hint');
     area.className='error';
@@ -241,15 +241,20 @@ function send(raw) {
 function person(index) {
   const a=w.people[index];
   const family=w.people.filter(p=>p.skill===a.skill && p!==a);
+  const station=Desks.station(A,a);
   panel(a.name+' · '+a.role,`<div class="label">${a.home} &nbsp; / &nbsp; ${a.energy} of 4 stamina</div>
     <blockquote>${a.bio}</blockquote>
-    <div class="muted">${a.born?'Joined at '+pad(a.born):'Founder'} · ${a.work} tasks completed</div>
-    <div class="actions">${button('compose','Give an order','solid',words(a.name,a.skill))}
+    <p>${station.purpose}</p>
+    <p class="muted">${station.tool} · ${Desks.readout(w,a)}</p>
+    <div class="muted">${a.born?'Joined at '+pad(a.born):'Founder'} · ${a.work} ${a.work===1?'task':'tasks'} completed</div>
+    <div class="actions">${button('desk','Open desk','solid',a.id-1)}
+    ${button('compose','Give order','lined',words(a.name,a.skill))}
     ${button('compose','Recall','lined',words(a.name,'RED.RECALL'))}</div>
-    <h3>Last six watches</h3>
+    <h3>Handoffs · ${pad(w.cycle)}</h3>${transfers(a,true)}
+    <h3>Recent watches</h3>
     ${[...a.memory].reverse().map(n=>`<div class="row"><code>${pad(n.cycle)} · ${n.order}</code>“${n.report}”
-      <small>${n.actual} · ${n.effect}</small></div>`).join('')||'<p>No watches yet.</p>'}
-    ${family.length?'<h3>At this station</h3>'+family.map(p=>button('person',p.name+' →','row',p.id-1)).join(''):''}`);
+      <small>${n.actual} · ${n.effect}</small><small>${n.decision}</small></div>`).join('')||'<p>No watches yet.</p>'}
+    ${family.length?'<h3>At this station</h3>'+family.map(p=>button('person',p.name+' · '+p.role,'row',p.id-1)).join(''):''}`);
 }
 function gate(){
   panel('The next arrival',`<blockquote>“Leave a window for someone we haven’t met.”</blockquote>
@@ -281,14 +286,22 @@ function compose(initial) {
       <label>Order<select id="order">${options.map(x=>'<option>'+x+'</option>').join('')}</select></label>
     </div>
     <label>Signal<input type="text" id="signal" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="120" required></label>
-    <p id="preview" aria-live="polite"></p><button class="solid" id="send">Transmit locally</button>
+    <div id="preview" aria-live="polite"></div><button class="solid" id="send">Transmit locally</button>
     </form><div class="actions">${button('book','Open codebook','muted')}</div>`);
   const input=$('signal'),to=$('to'),order=$('order'),preview=$('preview');
   function inspect() {
     try {
       const cmd=A.parse(w,input.value);
       to.value=cmd.to; order.value=cmd.code;
-      preview.className=''; preview.textContent=cmd.meaning;
+      if(w.serial>=5000 || source.length+cmd.line.length+1>300000)
+        throw Error('Record full. Save the record in History before resetting.');
+      const {entry,lead}=Desks.forecast(A,w,input.value);
+      const changed=entry.changes.map(c=>c.label+' '+c.before+' to '+c.after).join(' · ');
+      preview.className='';
+      preview.innerHTML=cmd.meaning+(lead?
+        '<span class="forecast"><span class="label">If sent · Cycle '+pad(entry.cycle)+'</span>'+
+        '<b>'+lead.from+' · '+lead.actual+'</b>'+lead.effect+'<br>'+lead.decision+
+        '<small>'+changed+'</small></span>':'');
       $('send').disabled=false;
     } catch(e) {
       preview.className='error'; preview.textContent=e.message;
@@ -324,15 +337,19 @@ function historyPanel() {
 }
 function startOver(record) {
   ({world:w,source}=A.replay(record));
+  selection=initialDesk();
   save();
 }
 const commands={
+  desk:openDesk, mode:changeMode, ledger, instrument,
+  assign:()=>compose(words(w.people[selection].name,w.people[selection].skill)),
+  clock:()=>send(w.still?'WHITE.WAKE':'WHITE.STILL'),
   advance:()=>send(w.still?'WHITE.WAKE':'WHITE.TURN'),close:()=>modal.close(),
   book,compose,gate,person,history:historyPanel,
   reset:()=>panel('Reset this copy?',`<p>Return to the watch included with this file. Local signals will be lost. You can save them first in History.</p>
     <div class="actions">${button('close','Cancel')}${button('confirm','Reset local copy','solid')}</div>`),
-  confirm:()=>startOver(seed),
-  undo:()=>{if(source.length>seed.length) startOver(source.trimEnd().split('\n').slice(0,-1).join('\n')+'\n')},
+  confirm:()=>{startOver(seed);window.scrollTo?.(0,0)},
+  undo:()=>{if(source.startsWith(seed) && source.length>seed.length) startOver(source.trimEnd().split('\n').slice(0,-1).join('\n')+'\n')},
   export:()=>{
     const a=document.createElement('a');
     a.href=URL.createObjectURL(new Blob([source],{type:'text/plain;charset=utf-8'}));
@@ -342,14 +359,14 @@ const commands={
 };
 document.addEventListener('click',event=>{
   const station=event.target.closest('.station');
-  if(station) return person(Number(station.dataset.id));
+  if(station) return openDesk(station.dataset.id);
   const el=event.target.closest('[data-action]');
   if(el) commands[el.dataset.action](el.dataset.value);
 });
 document.addEventListener('keydown',event=>{
   const station=event.target.closest('.station');
   if(station && ['Enter',' '].includes(event.key)){
-    event.preventDefault(); person(Number(station.dataset.id));
+    event.preventDefault(); openDesk(station.dataset.id);
   }
 });
 draw();

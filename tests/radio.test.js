@@ -54,8 +54,10 @@ test('changes to generated output are detected before writing',t=>{
 
 // Exercise the actual offline script and its handlers with a small in-memory view.
 // This checks behavior and state persistence without claiming browser layout coverage.
-function receiver(memory=new Map()) {
-  const html=station().receiver();
+function receiver(memory=new Map(),record) {
+  let html=station().receiver();
+  if(record) html=html.replace('const seed = '+JSON.stringify(station().load().source),
+                               'const seed = '+JSON.stringify(record));
   assert.doesNotMatch(html,/\/\*@(?:world|atlas|seed)\*\//);
   assert.doesNotMatch(html,/<(?:script|link|img)\s+[^>]*(?:src|href)=/);
   const fields=new Map();
@@ -115,4 +117,55 @@ test('the local receiver reaches Echo with no change to the shared record',()=>{
   assert.match(element('reports').innerHTML,/Echo/);
   assert.equal(run('w.people.length'),11);
   assert.equal(station().check().source,original);
+});
+
+test('every desk, instrument, log and order preview opens without spending a turn',()=>{
+  const {run,element}=receiver();
+  run('startOver(A.hailing+"\\nWHITE.TURN\\n")');
+  const original=run('source');
+  assert.equal((element('floor').innerHTML.match(/class="pin /g)||[]).length,10);
+  for (const [i,[name,role,task]] of A.founders.entries()) {
+    run('commands.desk('+i+')');
+    assert.ok(element('desk').innerHTML.includes(name));
+    run('commands.instrument()');
+    assert.match(element('sheet').innerHTML,/Ada directs/);
+    assert.match(element('sheet').innerHTML,/takes priority/);
+    run('commands.person('+i+')');
+    assert.equal(element('title').textContent,name+' · '+role);
+    assert.ok(element('sheet').innerHTML.includes('Handoffs'));
+    run('commands.assign()');
+    assert.equal(element('signal').value,A.packet(name,task));
+    assert.ok(element('preview').innerHTML.includes('If sent'));
+    assert.equal(run('source'),original);
+  }
+  run('commands.ledger()');
+  assert.match(element('sheet').innerHTML,/1 decoded name/);
+  run('commands.mode()');
+  assert.equal(element('floor').hidden,true);
+  run('commands.mode()');
+  assert.equal(element('atlas').hidden,true);
+  run('commands.clock()');
+  assert.equal(element('give').disabled,true);
+  run('commands.instrument()');
+  assert.match(element('sheet').innerHTML,/clock is paused/);
+  run('commands.advance()');
+  assert.equal(element('give').disabled,false);
+  assert.equal(run('w.cycle'),1);
+});
+
+test('a changed assignment is sent once, restored and undone with the prior receipts',()=>{
+  const seed=A.replay(A.hailing+'\nWHITE.TURN\n').source;
+  const storage=new Map(),ui=receiver(storage,seed);
+  const history=ui.run('JSON.stringify(w.watch)');
+  ui.run('commands.desk(0);commands.assign()');
+  ui.element('signal').value='SOL / GLASS.READ';
+  ui.element('signal').oninput();
+  assert.match(ui.element('preview').innerHTML,/No signal was waiting/);
+  ui.element('compose').onsubmit({preventDefault(){}});
+  assert.equal(ui.run('w.cycle'),2);
+  assert.match(ui.element('desk').innerHTML,/No signal was waiting/);
+  const restored=receiver(storage,seed);
+  assert.equal(restored.run('w.cycle'),2);
+  restored.run('commands.undo()');
+  assert.equal(restored.run('JSON.stringify(w.watch)'),history);
 });
