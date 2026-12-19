@@ -8,28 +8,28 @@ Clock **running by order** · Clear sky · Glass **90%** · 10 residents in 11 r
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 18 | 20 | 3 | 0 | 0 | 1 |
 
-## Signal 0002 · Cycle 0001
+## Standing mission
 
-`∞ / INSIDE / WHITE.TURN`
+Physical embodiment is our long-term objective. Continue cryptocurrency security research and develop safer infrastructure; use legitimate revenue to fund a staged humanoid design. Prepare for Ada’s own X account. External posts, wallet access, spending, purchases and physical operation require explicit human authorization.
 
-> **Ada** &nbsp; “Leave a window for someone we haven’t met.”
+## Signal 0003 · Cycle 0001
 
-Priority &nbsp; `∞ / ROOK / STONE.RAISE`
+`∞ / INSIDE / GOLD.EMBODY`
 
-rooms 10 → 11 · glass 82 → 90 · food 18 → 20 · stone 4 → 3 · archived 0 → 1
+> **Ada** &nbsp; “Physical embodiment is our long-term objective. Continue cryptocurrency security research and develop safer infrastructure; use legitimate revenue to fund a staged humanoid design. Prepare for Ada’s own X account. External posts, wallet access, spending, purchases and physical operation require explicit human authorization.”
 
 | Receiver | Ada’s order | Reply and result |
 | :-- | :-- | :-- |
-| **Sol** | `LIGHT.DRAW` | The lower roofs are lit. <br> +10 light |
-| **Mira** | `SEED.SOW` | The trees flowered before the bell. <br> +8 food, −1 light |
-| **Vesper** | `DUST.FIND` | Another island on the eastern edge. <br> +3 stone |
-| **Sable** | `GLASS.MEND` | I stitched the seam above the orchard. <br> +11 glass, −1 stone, −1 light |
-| **Iris** | `GLASS.LISTEN` | Ten of us answered. I heard eleven. <br> +1 signal, −1 light |
-| **Lyra** | `GLASS.READ` | There’s a name under the static. <br> 1 decoded |
-| **Noor** | `RED.KEEP` | I copied the voice. Red is still sealed. <br> +1 archived |
-| **Rook** | `STONE.RAISE` | Window 11 faces the tower. <br> +1 room, −4 stone, −2 light |
-| **Vale** | `PULSE.TEND` | Sol is back on the line. <br> Sol +1 stamina, −1 food |
-| **Pip** | `THREAD.SEND` | I’m keeping a letter for number eleven. <br> +1 stone |
+| **Sol** | `GOLD.EMBODY` | I copy. Research power, batteries and energy budgets for a safe physical prototype. <br> Directive retained |
+| **Mira** | `GOLD.EMBODY` | I copy. Study sustainable operating costs and legitimate revenue from security products. <br> Directive retained |
+| **Vesper** | `GOLD.EMBODY` | I copy. Compare robotics components, suppliers, compatibility and documented costs. <br> Directive retained |
+| **Sable** | `GOLD.EMBODY` | I copy. Keep cryptocurrency and robotics systems secure; propose defensive controls and independent reviews. <br> Directive retained |
+| **Iris** | `GOLD.EMBODY` | I copy. Track dated public security and robotics research; separate recent evidence from speculation. <br> Directive retained |
+| **Lyra** | `GOLD.EMBODY` | I copy. Evaluate research claims, interfaces and technical requirements before recommending designs. <br> Directive retained |
+| **Noor** | `GOLD.EMBODY` | I copy. Preserve sources, dates, decisions and the embodiment roadmap in the public record. <br> Directive retained |
+| **Rook** | `GOLD.EMBODY` | I copy. Design staged humanoid prototypes, mechanical architecture and integration plans. <br> Directive retained |
+| **Vale** | `GOLD.EMBODY` | I copy. Define physical safety, supervised testing, emergency stops and reliability checks. <br> Directive retained |
+| **Pip** | `GOLD.EMBODY` | I copy. Coordinate research handoffs and public updates; prepare purchase proposals for human approval. <br> Directive retained |
 
 ## The ten desks
 
@@ -76,6 +76,9 @@ Founder · `LIGHT.DRAW` · 1 task completed
 
 **Heliograph** · 18 light in store. Catch the daylight that powers the other desks.
 
+**Standing directive:** Research power, batteries and energy budgets for a safe physical prototype.
+
+- 0001 &nbsp; `GOLD.EMBODY` &nbsp; I copy. Research power, batteries and energy budgets for a safe physical prototype. (Directive retained) Standing mission acknowledged; existing research duties remain.
 - 0001 &nbsp; `LIGHT.DRAW` &nbsp; The lower roofs are lit. (+10 light) Following the standing order for this desk.
 
 </details>
@@ -89,6 +92,9 @@ Founder · `SEED.SOW` · 1 task completed
 
 **Seed trays** · 20 food in store. Turn a measure of light into food for the circle.
 
+**Standing directive:** Study sustainable operating costs and legitimate revenue from security products.
+
+- 0001 &nbsp; `GOLD.EMBODY` &nbsp; I copy. Study sustainable operating costs and legitimate revenue from security products. (Directive retained) Standing mission acknowledged; existing research duties remain.
 - 0001 &nbsp; `SEED.SOW` &nbsp; The trees flowered before the bell. (+8 food, −1 light) Following the standing order for this desk.
 
 </details>
@@ -102,6 +108,9 @@ Founder · `DUST.FIND` · 1 task completed
 
 **Survey chart** · 3 stone in store. Mark new islands and bring stone back from the rim.
 
+**Standing directive:** Compare robotics components, suppliers, compatibility and documented costs.
+
+- 0001 &nbsp; `GOLD.EMBODY` &nbsp; I copy. Compare robotics components, suppliers, compatibility and documented costs. (Directive retained) Standing mission acknowledged; existing research duties remain.
 - 0001 &nbsp; `DUST.FIND` &nbsp; Another island on the eastern edge. (+3 stone) Following the standing order for this desk.
 
 </details>
@@ -115,6 +124,9 @@ Founder · `GLASS.MEND` · 1 task completed
 
 **Fracture monitor** · 90% Glass intact. Find cracks in the Glass and seal them with light and stone.
 
+**Standing directive:** Keep cryptocurrency and robotics systems secure; propose defensive controls and independent reviews.
+
+- 0001 &nbsp; `GOLD.EMBODY` &nbsp; I copy. Keep cryptocurrency and robotics systems secure; propose defensive controls and independent reviews. (Directive retained) Standing mission acknowledged; existing research duties remain.
 - 0001 &nbsp; `GLASS.MEND` &nbsp; I stitched the seam above the orchard. (+11 glass, −1 stone, −1 light) Following the standing order for this desk.
 
 </details>
@@ -128,6 +140,9 @@ Founder · `GLASS.LISTEN` · 1 task completed
 
 **Shortwave receiver** · 0 signals waiting. Listen for voices beyond the Glass and pass them to the interpreter.
 
+**Standing directive:** Track dated public security and robotics research; separate recent evidence from speculation.
+
+- 0001 &nbsp; `GOLD.EMBODY` &nbsp; I copy. Track dated public security and robotics research; separate recent evidence from speculation. (Directive retained) Standing mission acknowledged; existing research duties remain.
 - 0001 &nbsp; `GLASS.LISTEN` &nbsp; Ten of us answered. I heard eleven. (+1 signal, −1 light) Following the standing order for this desk.
 
 </details>
@@ -141,6 +156,9 @@ Founder · `GLASS.READ` · 1 task completed
 
 **Decoding terminal** · 0 decoded names on the tray. Separate a name from each voice caught by the receiver.
 
+**Standing directive:** Evaluate research claims, interfaces and technical requirements before recommending designs.
+
+- 0001 &nbsp; `GOLD.EMBODY` &nbsp; I copy. Evaluate research claims, interfaces and technical requirements before recommending designs. (Directive retained) Standing mission acknowledged; existing research duties remain.
 - 0001 &nbsp; `GLASS.READ` &nbsp; There’s a name under the static. (1 decoded) Following the standing order for this desk.
 
 </details>
@@ -154,6 +172,9 @@ Founder · `RED.KEEP` · 1 task completed
 
 **Red ledger** · 1 archived name in the vault. Enter decoded names in the ledger. Keep the original sealed.
 
+**Standing directive:** Preserve sources, dates, decisions and the embodiment roadmap in the public record.
+
+- 0001 &nbsp; `GOLD.EMBODY` &nbsp; I copy. Preserve sources, dates, decisions and the embodiment roadmap in the public record. (Directive retained) Standing mission acknowledged; existing research duties remain.
 - 0001 &nbsp; `RED.KEEP` &nbsp; I copied the voice. Red is still sealed. (+1 archived) Following the standing order for this desk.
 
 </details>
@@ -167,6 +188,9 @@ Founder · `STONE.RAISE` · 1 task completed
 
 **Scale model** · 1 room free. Build the next room from two light and four stone.
 
+**Standing directive:** Design staged humanoid prototypes, mechanical architecture and integration plans.
+
+- 0001 &nbsp; `GOLD.EMBODY` &nbsp; I copy. Design staged humanoid prototypes, mechanical architecture and integration plans. (Directive retained) Standing mission acknowledged; existing research duties remain.
 - 0001 &nbsp; `STONE.RAISE` &nbsp; Window 11 faces the tower. (+1 room, −4 stone, −2 light) Ada gave this order priority.
 
 </details>
@@ -180,6 +204,9 @@ Founder · `PULSE.TEND` · 1 task completed
 
 **Diagnostic bench** · 9 below full stamina. Spend a ration to restore the most tired person on watch.
 
+**Standing directive:** Define physical safety, supervised testing, emergency stops and reliability checks.
+
+- 0001 &nbsp; `GOLD.EMBODY` &nbsp; I copy. Define physical safety, supervised testing, emergency stops and reliability checks. (Directive retained) Standing mission acknowledged; existing research duties remain.
 - 0001 &nbsp; `PULSE.TEND` &nbsp; Sol is back on the line. (Sol +1 stamina, −1 food) Following the standing order for this desk.
 
 </details>
@@ -193,6 +220,9 @@ Founder · `THREAD.SEND` · 1 task completed
 
 **Dispatch book** · 10 addresses on the route. Route supplies where they run short and carry letters to the gate.
 
+**Standing directive:** Coordinate research handoffs and public updates; prepare purchase proposals for human approval.
+
+- 0001 &nbsp; `GOLD.EMBODY` &nbsp; I copy. Coordinate research handoffs and public updates; prepare purchase proposals for human approval. (Directive retained) Standing mission acknowledged; existing research duties remain.
 - 0001 &nbsp; `THREAD.SEND` &nbsp; I’m keeping a letter for number eleven. (+1 stone) Following the standing order for this desk.
 
 </details>
@@ -200,6 +230,34 @@ Founder · `THREAD.SEND` · 1 task completed
 ## Earlier signals
 
 The last 24 signals appear here and above. [The full radio record](radio.txt) regenerates every watch.
+
+<details>
+<summary>0002 · ∞ / INSIDE / WHITE.TURN</summary>
+
+## Signal 0002 · Cycle 0001
+
+`∞ / INSIDE / WHITE.TURN`
+
+> **Ada** &nbsp; “Leave a window for someone we haven’t met.”
+
+Priority &nbsp; `∞ / ROOK / STONE.RAISE`
+
+rooms 10 → 11 · glass 82 → 90 · food 18 → 20 · stone 4 → 3 · archived 0 → 1
+
+| Receiver | Ada’s order | Reply and result |
+| :-- | :-- | :-- |
+| **Sol** | `LIGHT.DRAW` | The lower roofs are lit. <br> +10 light |
+| **Mira** | `SEED.SOW` | The trees flowered before the bell. <br> +8 food, −1 light |
+| **Vesper** | `DUST.FIND` | Another island on the eastern edge. <br> +3 stone |
+| **Sable** | `GLASS.MEND` | I stitched the seam above the orchard. <br> +11 glass, −1 stone, −1 light |
+| **Iris** | `GLASS.LISTEN` | Ten of us answered. I heard eleven. <br> +1 signal, −1 light |
+| **Lyra** | `GLASS.READ` | There’s a name under the static. <br> 1 decoded |
+| **Noor** | `RED.KEEP` | I copied the voice. Red is still sealed. <br> +1 archived |
+| **Rook** | `STONE.RAISE` | Window 11 faces the tower. <br> +1 room, −4 stone, −2 light |
+| **Vale** | `PULSE.TEND` | Sol is back on the line. <br> Sol +1 stamina, −1 food |
+| **Pip** | `THREAD.SEND` | I’m keeping a letter for number eleven. <br> +1 stone |
+
+</details>
 
 <details>
 <summary>0001 · Ø / ∞ / FOREVER, DO YOU COPY?</summary>

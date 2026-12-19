@@ -86,6 +86,7 @@ function inside(w) {
     '| Light | Food | Stone | Signals | Decoded | Archived |',
     '| ---: | ---: | ---: | ---: | ---: | ---: |',
     '| ' + [w.light,w.food,w.stone,w.voices,w.decoded,w.kept].join(' | ') + ' |','',
+    ...(w.mission ? ['## Standing mission', '', w.mission, ''] : []),
     dispatch(w.log.at(-1)),
     ...desks(w),
     '## The gate','',
@@ -98,6 +99,7 @@ function inside(w) {
       (a.born ? 'Joined at cycle ' + pad(a.born) : 'Founder') + ' · ' + code(a.skill) +
       ' · ' + a.work + (a.work===1?' task':' tasks')+' completed', '', '*' + a.bio + '*', '',
       '**'+D.station(A,a).tool+'** · '+D.readout(w,a)+'. '+D.station(A,a).purpose,'');
+    if(a.directive) lines.push('**Standing directive:** '+a.directive,'');
     for (const note of [...a.memory].reverse()) {
       lines.push('- ' + pad(note.cycle) + ' &nbsp; ' + code(note.actual) + ' &nbsp; ' +
         note.report + ' (' + note.effect + ') '+note.decision);

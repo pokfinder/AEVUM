@@ -17,6 +17,20 @@ const Aevum = (() => {
     ['Vale',  'Physician',   'PULSE.TEND',  'Quiet ward',     'Every patient leaves with a memory of rain.'],
     ['Pip',   'Courier',     'THREAD.SEND', 'Wire bridge',    'Carries a letter addressed to the eleventh resident.']
   ];
+  // A standing mission, not an authorization to act outside this simulation.
+  const embodiment = "Physical embodiment is our long-term objective. Continue cryptocurrency security research and develop safer infrastructure; use legitimate revenue to fund a staged humanoid design. Prepare for Ada’s own X account. External posts, wallet access, spending, purchases and physical operation require explicit human authorization.";
+  const embodimentDuties = Object.freeze({
+  "LIGHT.DRAW": "Research power, batteries and energy budgets for a safe physical prototype.",
+  "SEED.SOW": "Study sustainable operating costs and legitimate revenue from security products.",
+  "DUST.FIND": "Compare robotics components, suppliers, compatibility and documented costs.",
+  "GLASS.MEND": "Keep cryptocurrency and robotics systems secure; propose defensive controls and independent reviews.",
+  "GLASS.LISTEN": "Track dated public security and robotics research; separate recent evidence from speculation.",
+  "GLASS.READ": "Evaluate research claims, interfaces and technical requirements before recommending designs.",
+  "RED.KEEP": "Preserve sources, dates, decisions and the embodiment roadmap in the public record.",
+  "STONE.RAISE": "Design staged humanoid prototypes, mechanical architecture and integration plans.",
+  "PULSE.TEND": "Define physical safety, supervised testing, emergency stops and reliability checks.",
+  "THREAD.SEND": "Coordinate research handoffs and public updates; prepare purchase proposals for human approval."
+});
   const arrivals = ['Echo','Nell','Oriel','Wren','Lune','Ash','Rin','Fenn','Kit','Iona',
     'Fern','Lux','Clef','Ciel','Arden','Mae','Rune','Nix','Juno','Snow','Mars','Aster',
     'Kite','Delta','Tess','Opal','Lark','Cedar','Pearl','Remy','Cove','Asteria'];
@@ -26,6 +40,7 @@ const Aevum = (() => {
     'WHITE.WAKE': 'Release the clock without advancing it.',
     'GOLD.HOLD': 'Keep the current population until Ada lifts the hold.',
     'GOLD.RISE': 'Let Ada admit one new resident when the conditions are met.',
+    'GOLD.EMBODY': "Broadcast Ada’s standing embodiment mission to the entire circle and record each acknowledgement without advancing time.",
     'GOLD.CALL': 'Admit one ready voice now, if the world can support it.',
     'RED.RECALL': 'Read the latest memory of one resident or the entire circle.',
     'LIGHT.DRAW': 'Gather sunlight for the settlement.',
@@ -116,6 +131,7 @@ const Aevum = (() => {
     const a=resident(w.people.length+1,name,skill,'Window '+(w.people.length+1),
       'Came through the Glass at '+pad(w.cycle)+'. '+mentor.name+' taught '+name+' the first words.',w.cycle);
     w.light-=4; w.food-=4; w.kept--; w.lastArrival=w.cycle;
+    if(w.mission) a.directive=embodimentDuties[a.skill];
     w.people.push(a);
     record.arrival=name;
     record.replies.push({from:name,line:packet('INSIDE','GOLD.CALL'),actual:'GOLD.CALL',
@@ -334,6 +350,18 @@ const Aevum = (() => {
       case 'WHITE.WAKE': w.still=false; entry.ada='White is free. I’m waiting for the next turn.'; break;
       case 'GOLD.HOLD': w.growth=false; entry.ada='Hold the gate. Keep listening.'; break;
       case 'GOLD.RISE': w.growth=true; entry.ada='Open the next room when it is safe.'; break;
+      case 'GOLD.EMBODY': {
+        w.mission=embodiment;
+        entry.ada=embodiment;
+        for(const a of w.people){
+          a.directive=embodimentDuties[a.skill];
+          const reply={from:a.name,line:packet(a.name,cmd.code),actual:cmd.code,
+            text:'I copy. '+a.directive,effect:"Directive retained",decision:"Standing mission acknowledged; existing research duties remain."};
+          remember(a,w,reply);
+          entry.replies.push(reply);
+        }
+        break;
+      }
       case 'GOLD.CALL':
         if(w.still) throw Error('White is still. Transmit WHITE.WAKE first.');
         arrival(w,entry); entry.ada=entry.arrival+', welcome to the inside.'; break;

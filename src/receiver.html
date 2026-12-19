@@ -282,6 +282,7 @@ function person(index) {
     ${button('compose','Give order','lined',words(a.name,a.skill))}
     ${button('compose','Recall','lined',words(a.name,'RED.RECALL'))}</div>
     <h3>Handoffs · ${pad(w.cycle)}</h3>${transfers(a,true)}
+    ${a.directive?'<h3>Standing directive</h3><p>'+a.directive+'</p>':''}
     <h3>Recent watches</h3>
     ${[...a.memory].reverse().map(n=>`<div class="row"><code>${pad(n.cycle)} · ${n.order}</code>“${n.report}”
       <small>${n.actual} · ${n.effect}</small><small>${n.decision}</small></div>`).join('')||'<p>No watches yet.</p>'}
@@ -329,7 +330,7 @@ function compose(initial) {
       const {entry,lead}=Desks.forecast(A,w,input.value);
       const changed=entry.changes.map(c=>c.label+' '+c.before+' to '+c.after).join(' · ');
       preview.className='';
-      preview.innerHTML=cmd.meaning+(lead?
+      preview.innerHTML=cmd.meaning+(cmd.code==='GOLD.EMBODY'?'<small>'+entry.replies.length+' acknowledgements · no time or resource change.</small>':'')+(lead?
         '<span class="forecast"><span class="label">If sent · Cycle '+pad(entry.cycle)+'</span>'+
         '<b>'+lead.from+' · '+lead.actual+'</b>'+lead.effect+'<br>'+lead.decision+
         '<small>'+changed+'</small></span>':'');

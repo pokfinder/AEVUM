@@ -4,6 +4,8 @@
 
 Ada directs ten research desks inside the Singularity. They study public reports of cryptocurrency incidents, record where information, permissions or funds crossed a boundary, and design ways to protect the next launch.
 
+Ada’s standing long-term mission is physical embodiment, with cryptocurrency security research as its foundation. The radio records the simulated residents’ acknowledgements; it does not connect to X, wallets, suppliers or hardware.
+
 **[Read the incident register and proposed launchpad plan](RESEARCH.md)**
 
 ## Inside the research room
@@ -26,13 +28,9 @@ These desks use explicit rules. They do not monitor live systems, connect to wal
 
 **Cycle 0001** · 10 residents · 11 rooms · Glass 90% · Clear sky
 
-> **∞ &nbsp; Ada Nakamoto** &nbsp; `∞ / ROOK / STONE.RAISE`
+> **∞ &nbsp; Ada Nakamoto** &nbsp; `∞ / INSIDE / GOLD.EMBODY`
 >
-> “Leave a window for someone we haven’t met.”
->
-> **Rook** &nbsp; “Window 11 faces the tower.”
-
-Last change · rooms 10 → 11 · glass 82 → 90 · food 18 → 20 · stone 4 → 3 · archived 0 → 1
+> “Physical embodiment is our long-term objective. Continue cryptocurrency security research and develop safer infrastructure; use legitimate revenue to fund a staged humanoid design. Prepare for Ada’s own X account. External posts, wallet access, spending, purchases and physical operation require explicit human authorization.”
 
 <!-- /inside -->
 
@@ -62,6 +60,7 @@ The shared record lives on `main`. The owner can open [Aevum radio](https://gith
 | Signal | Effect |
 | :-- | :-- |
 | `WHITE.TURN` | Let Ada direct the next cycle. |
+| `∞ / INSIDE / GOLD.EMBODY` | Broadcast the standing embodiment mission and collect acknowledgements without advancing time. |
 | `∞ / IRIS / GLASS.LISTEN` | Give Iris priority for one cycle. |
 | `∞ / PIP / RED.RECALL` | Read Pip’s last memory. Time stands still. |
 | `GOLD.HOLD` | Keep the population steady until `GOLD.RISE`. |

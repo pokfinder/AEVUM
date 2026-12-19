@@ -89,7 +89,7 @@ function showWatch(last,lead) {
   $('live').innerHTML=`<div class="source"><span class="infinity">∞</span> Ada Nakamoto <code id="address">${last.intent||last.line}</code></div>
     <blockquote id="voice">“${last.ada}”</blockquote>${echo?
     '<div id="answer">'+button('desk',lead.from,'textlink',w.people.findIndex(p=>p.name===lead.from))+' &nbsp;'+lead.text+'</div>':''}
-    <div id="notice">${last.arrival?last.arrival+' has joined as '+w.people.at(-1).role+'.':''}</div>`;
+    <div id="notice">${last.arrival?last.arrival+' has joined as '+w.people.at(-1).role+'.':''}${w.mission?'<p><strong>Standing mission</strong> · '+w.mission+'</p>':''}</div>`;
   $('advance').textContent=w.still?'Wake clock':'Next cycle';
   $('give').disabled=w.still;
   $('hint').className='';
