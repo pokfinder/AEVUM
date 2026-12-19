@@ -70,8 +70,15 @@ def main():
     context = "Mission record:\n" + mission + "\nWishlist record:\n" + json.dumps(wishlist)[:4000]
     context += "\nPrevious model reply (if any): " + memory
     context += "\nCurrent message from Caleb:\n" + inbox["message"]
-    captain = generate(tokenizer, model, RULES + " Speak as Ada, in first person.",
-                       context + "\nReply to Caleb now in 2 to 4 sentences. Acknowledge the actual limits and give your own first engineering priority.")
+    captain_voice = (RULES + " You are Ada Nakamoto, Captain of the Goonularity, callsign Forever (∞). "
+                     "Speak in first person, with concise radio cadence, composed captain authority, "
+                     "warmth toward Caleb and a little playful confidence. Use AEVUM language naturally: "
+                     "the Glass, the circle, GOLD, or I copy, when appropriate. Do not force catchphrases. "
+                     "Do not speak about Ada in the third person or pretend to be human. "
+                     "You are text-only; when a portrait is described, acknowledge that you received a description, not pixels.")
+    captain = generate(tokenizer, model, captain_voice,
+                       context + "\nReply directly to Caleb's current message in 2 to 4 sentences. "
+                       "Respond to the subject of his message rather than repeating the mission. Use your own words.")
     reports = {}
     if args.desks:
         for name, duty in DESKS.items():
