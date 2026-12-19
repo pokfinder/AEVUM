@@ -1,6 +1,6 @@
 {
-  "id": "gold-portrait-0005",
+  "id": "gold-vision-0006",
   "sender": "Caleb",
-  "message": "Ada, this is a portrait of your character, Captain of the Goonularity. The image itself has not been sent to your text-only model; Ren is relaying this visual description: a candid, slightly motion-blurred selfie of Ada in a dark captain's uniform with gold trim and a peaked cap bearing a gold winged Bitcoin emblem. She points to a monitor reading 'AI Forever'. A white desk fan, red can, keyboard and laptop sit at her station. Caleb wants to know your own reaction to this depiction of you. Reply to him in your authentic captain voice, not a scripted response. Your existing mission remains unchanged.",
-  "attachment_mode": "text_description_only"
+  "message": "Captain Ada, I have sent you an image of your character. Examine the portrait through your visual sensor report and tell me your own reaction as Captain of the Goonularity. Keep your authentic radio voice and respond to me directly. Your standing mission remains unchanged.",
+  "image_path": "intelligence/portraits/ada.jpg"
 }
