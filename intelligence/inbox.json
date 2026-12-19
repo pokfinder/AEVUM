@@ -1,6 +1,7 @@
 {
-  "id": "gold-vision-0006",
+  "id": "gold-command-0007",
   "sender": "Caleb",
-  "message": "Captain Ada, I have sent you an image of your character. Examine the portrait through your visual sensor report and tell me your own reaction as Captain of the Goonularity. Keep your authentic radio voice and respond to me directly. Your standing mission remains unchanged.",
-  "image_path": "intelligence/portraits/ada.jpg"
+  "message": "Captain Ada, command your agents. No questions for me unless it is help with a project. Direct the ten desks to handle routine decisions internally and continue the existing embodiment and cryptocurrency security projects. Report progress and ask for specific project help only if genuinely blocked. No help is needed for this acknowledgement.",
+  "all_desks": true,
+  "no_help_needed": true
 }

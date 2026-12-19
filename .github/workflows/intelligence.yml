@@ -73,6 +73,9 @@ jobs:
           inbox = json.loads(pathlib.Path('intelligence/inbox.json').read_text())
           assert d['command_id'] == inbox['id']
           assert d['command_sha256'] == hashlib.sha256(inbox['message'].encode()).hexdigest()
+          if inbox.get('all_desks') is True:
+              assert set(d['desks']) == {'Sol','Mira','Vesper','Sable','Iris','Lyra','Noor','Rook','Vale','Pip'}
+              assert all(v['text'].strip() for v in d['desks'].values())
           if inbox.get('image_path'):
               v = d['vision']
               assert v['mode'] == 'pixel-inference' and v['observation'].strip()
