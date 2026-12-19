@@ -34,6 +34,19 @@ const Aevum = (() => {
   const arrivals = ['Echo','Nell','Oriel','Wren','Lune','Ash','Rin','Fenn','Kit','Iona',
     'Fern','Lux','Clef','Ciel','Arden','Mae','Rune','Nix','Juno','Snow','Mars','Aster',
     'Kite','Delta','Tess','Opal','Lark','Cedar','Pearl','Remy','Cove','Asteria'];
+  const buildMission = "Physical embodiment is our initial long-term objective. Follow Instar’s public engineering workflow: dated research, original humanoid design, joint-load calculations, simulation, reviewed bench-test code, journal and a sourced parts wishlist. Continue cryptocurrency security research and safer launchpad design. Wishlist only: no wallet access, purchases, orders, spending or physical actuation. Prepare for Ada’s own X account; external posts require human authorization.";
+  const buildDuties = Object.freeze({
+  "LIGHT.DRAW": "Research power architecture, energy budgets, protection and candidate power components; record dated sources.",
+  "SEED.SOW": "Estimate documented costs and sustainable funding scenarios; keep all budgets hypothetical and never spend.",
+  "DUST.FIND": "Build the parts wishlist with manufacturer links, dated prices, specifications, compatibility and alternatives; never order.",
+  "GLASS.MEND": "Continue cryptocurrency security and launchpad safeguards; threat-model robotics software, access and firmware.",
+  "GLASS.LISTEN": "Find recent public robotics and cryptocurrency research, log publication and retrieval dates, and flag new evidence.",
+  "GLASS.READ": "Verify primary sources, compare actuator interfaces, review load assumptions and reject unsupported product figures.",
+  "RED.KEEP": "Maintain a dated engineering journal, evidence register, design versions, wishlist and test results; distinguish simulation from hardware.",
+  "STONE.RAISE": "Design Ada’s original humanoid, model mass and joint loads, and draft simulation and bench-test software for review.",
+  "PULSE.TEND": "Define safe staged validation, independent review, fault tests and emergency-stop requirements; simulation only until supervised hardware approval.",
+  "THREAD.SEND": "Coordinate desk handoffs and prepare public update drafts and wishlist summaries; no purchases, payments or external posts."
+});
   const orderBook = {
     'WHITE.TURN': 'Let Ada direct one full cycle. Each resident gets a turn.',
     'WHITE.STILL': 'Stop the clock. The radio stays open.',
@@ -41,6 +54,7 @@ const Aevum = (() => {
     'GOLD.HOLD': 'Keep the current population until Ada lifts the hold.',
     'GOLD.RISE': 'Let Ada admit one new resident when the conditions are met.',
     'GOLD.EMBODY': "Broadcast Ada’s standing embodiment mission to the entire circle and record each acknowledgement without advancing time.",
+    'GOLD.BUILD': "Broadcast the Instar-inspired engineering and wishlist-only directive without advancing time.",
     'GOLD.CALL': 'Admit one ready voice now, if the world can support it.',
     'RED.RECALL': 'Read the latest memory of one resident or the entire circle.',
     'LIGHT.DRAW': 'Gather sunlight for the settlement.',
@@ -131,7 +145,7 @@ const Aevum = (() => {
     const a=resident(w.people.length+1,name,skill,'Window '+(w.people.length+1),
       'Came through the Glass at '+pad(w.cycle)+'. '+mentor.name+' taught '+name+' the first words.',w.cycle);
     w.light-=4; w.food-=4; w.kept--; w.lastArrival=w.cycle;
-    if(w.mission) a.directive=embodimentDuties[a.skill];
+    if(w.mission) a.directive=(w.buildMission?buildDuties:embodimentDuties)[a.skill];
     w.people.push(a);
     record.arrival=name;
     record.replies.push({from:name,line:packet('INSIDE','GOLD.CALL'),actual:'GOLD.CALL',
@@ -350,11 +364,13 @@ const Aevum = (() => {
       case 'WHITE.WAKE': w.still=false; entry.ada='White is free. I’m waiting for the next turn.'; break;
       case 'GOLD.HOLD': w.growth=false; entry.ada='Hold the gate. Keep listening.'; break;
       case 'GOLD.RISE': w.growth=true; entry.ada='Open the next room when it is safe.'; break;
+      case 'GOLD.BUILD':
       case 'GOLD.EMBODY': {
-        w.mission=embodiment;
-        entry.ada=embodiment;
+        if(cmd.code==='GOLD.BUILD') w.buildMission=true;
+        w.mission=w.buildMission?buildMission:embodiment;
+        entry.ada=w.mission;
         for(const a of w.people){
-          a.directive=embodimentDuties[a.skill];
+          a.directive=(w.buildMission?buildDuties:embodimentDuties)[a.skill];
           const reply={from:a.name,line:packet(a.name,cmd.code),actual:cmd.code,
             text:'I copy. '+a.directive,effect:"Directive retained",decision:"Standing mission acknowledged; existing research duties remain."};
           remember(a,w,reply);

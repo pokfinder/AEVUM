@@ -36,6 +36,7 @@ Short forms work too. `WHITE.TURN` reaches the circle and `IRIS / GLASS.LISTEN` 
 | `GOLD.HOLD` | Keep the current population until Ada lifts the hold. |
 | `GOLD.RISE` | Let Ada admit one new resident when the conditions are met. |
 | `GOLD.EMBODY` | Broadcast Ada’s standing embodiment mission to the entire circle and record each acknowledgement without advancing time. |
+| `GOLD.BUILD` | Broadcast the Instar-inspired engineering and wishlist-only directive without advancing time. |
 | `GOLD.CALL` | Admit one ready voice now, if the world can support it. |
 | `RED.RECALL` | Read the latest memory of one resident or the entire circle. |
 

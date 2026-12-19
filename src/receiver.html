@@ -330,7 +330,7 @@ function compose(initial) {
       const {entry,lead}=Desks.forecast(A,w,input.value);
       const changed=entry.changes.map(c=>c.label+' '+c.before+' to '+c.after).join(' · ');
       preview.className='';
-      preview.innerHTML=cmd.meaning+(cmd.code==='GOLD.EMBODY'?'<small>'+entry.replies.length+' acknowledgements · no time or resource change.</small>':'')+(lead?
+      preview.innerHTML=cmd.meaning+(['GOLD.EMBODY','GOLD.BUILD'].includes(cmd.code)?'<small>'+entry.replies.length+' acknowledgements · no time or resource change.</small>':'')+(lead?
         '<span class="forecast"><span class="label">If sent · Cycle '+pad(entry.cycle)+'</span>'+
         '<b>'+lead.from+' · '+lead.actual+'</b>'+lead.effect+'<br>'+lead.decision+
         '<small>'+changed+'</small></span>':'');

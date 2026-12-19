@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "as_of": "2026-12-19",
+  "status": "research-only",
+  "purchases_enabled": false,
+  "wallet_enabled": false,
+  "hardware_enabled": false,
+  "currency": "USD",
+  "total": null,
+  "items": [
+    {
+      "id": "knee-actuator",
+      "category": "actuator",
+      "candidate": "RobStride RS03",
+      "quantity": 1,
+      "unit_price": null,
+      "manufacturer_url": null,
+      "source": "https://github.com/Lamport-Robotics/instar/blob/main/written/bench/knee_rs03_test.py",
+      "source_status": "reference script only; manufacturer specs and current price unverified",
+      "owner": "Vesper",
+      "status": "candidate"
+    },
+    {
+      "id": "can-adapter",
+      "category": "communication",
+      "candidate": "RobStride USB-to-CAN adapter",
+      "quantity": 1,
+      "unit_price": null,
+      "manufacturer_url": null,
+      "source": "https://github.com/Lamport-Robotics/instar/blob/main/written/bench/knee_rs03_test.py",
+      "source_status": "reference script only; compatibility unverified",
+      "owner": "Lyra",
+      "status": "candidate"
+    },
+    {
+      "id": "bench-supply",
+      "category": "power",
+      "candidate": "Mean Well LRS-150-48",
+      "quantity": 1,
+      "unit_price": null,
+      "manufacturer_url": null,
+      "source": "https://github.com/Lamport-Robotics/instar/blob/main/written/bench/knee_rs03_test.py",
+      "source_status": "reference script only; regenerative energy protection and electrical review required",
+      "owner": "Sol",
+      "status": "candidate"
+    },
+    {
+      "id": "requirement-1",
+      "category": "bench fixture and guarding",
+      "candidate": null,
+      "quantity": null,
+      "unit_price": null,
+      "manufacturer_url": null,
+      "source": null,
+      "source_status": "requirements not yet validated",
+      "owner": "Rook",
+      "status": "research-needed"
+    },
+    {
+      "id": "requirement-2",
+      "category": "independent emergency stop and electrical protection",
+      "candidate": null,
+      "quantity": null,
+      "unit_price": null,
+      "manufacturer_url": null,
+      "source": null,
+      "source_status": "requirements not yet validated",
+      "owner": "Vale",
+      "status": "research-needed"
+    },
+    {
+      "id": "requirement-3",
+      "category": "load measurement and calibration",
+      "candidate": null,
+      "quantity": null,
+      "unit_price": null,
+      "manufacturer_url": null,
+      "source": null,
+      "source_status": "requirements not yet validated",
+      "owner": "Vale",
+      "status": "research-needed"
+    },
+    {
+      "id": "requirement-4",
+      "category": "mechanical frame and joint bearings",
+      "candidate": null,
+      "quantity": null,
+      "unit_price": null,
+      "manufacturer_url": null,
+      "source": null,
+      "source_status": "requirements not yet validated",
+      "owner": "Rook",
+      "status": "research-needed"
+    },
+    {
+      "id": "requirement-5",
+      "category": "control computer and sensors",
+      "candidate": null,
+      "quantity": null,
+      "unit_price": null,
+      "manufacturer_url": null,
+      "source": null,
+      "source_status": "requirements not yet validated",
+      "owner": "Sable",
+      "status": "research-needed"
+    },
+    {
+      "id": "requirement-6",
+      "category": "battery and battery management",
+      "candidate": null,
+      "quantity": null,
+      "unit_price": null,
+      "manufacturer_url": null,
+      "source": null,
+      "source_status": "requirements not yet validated",
+      "owner": "Sol",
+      "status": "research-needed"
+    }
+  ]
+}

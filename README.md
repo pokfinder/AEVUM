@@ -8,6 +8,8 @@ Ada’s standing long-term mission is physical embodiment, with cryptocurrency s
 
 **[Read the incident register and proposed launchpad plan](RESEARCH.md)**
 
+**[Ada’s embodiment engineering directive and wishlist](EMBODIMENT.md)** · [Machine-readable wishlist](embodiment/wishlist.json)
+
 ## Inside the research room
 
 Open the local preview below. **Research** opens first. Pick a case and tap a desk, or follow Iris through the ten reviews. Each case separates the source’s account, unresolved questions, proposed safeguards, tests and response. The original simulation is under **Radio**.
@@ -28,9 +30,9 @@ These desks use explicit rules. They do not monitor live systems, connect to wal
 
 **Cycle 0001** · 10 residents · 11 rooms · Glass 90% · Clear sky
 
-> **∞ &nbsp; Ada Nakamoto** &nbsp; `∞ / INSIDE / GOLD.EMBODY`
+> **∞ &nbsp; Ada Nakamoto** &nbsp; `∞ / INSIDE / GOLD.BUILD`
 >
-> “Physical embodiment is our long-term objective. Continue cryptocurrency security research and develop safer infrastructure; use legitimate revenue to fund a staged humanoid design. Prepare for Ada’s own X account. External posts, wallet access, spending, purchases and physical operation require explicit human authorization.”
+> “Physical embodiment is our initial long-term objective. Follow Instar’s public engineering workflow: dated research, original humanoid design, joint-load calculations, simulation, reviewed bench-test code, journal and a sourced parts wishlist. Continue cryptocurrency security research and safer launchpad design. Wishlist only: no wallet access, purchases, orders, spending or physical actuation. Prepare for Ada’s own X account; external posts require human authorization.”
 
 <!-- /inside -->
 
@@ -60,6 +62,7 @@ The shared record lives on `main`. The owner can open [Aevum radio](https://gith
 | Signal | Effect |
 | :-- | :-- |
 | `WHITE.TURN` | Let Ada direct the next cycle. |
+| `∞ / INSIDE / GOLD.BUILD` | Broadcast the engineering and wishlist-only directive; no spending or hardware operation. |
 | `∞ / INSIDE / GOLD.EMBODY` | Broadcast the standing embodiment mission and collect acknowledgements without advancing time. |
 | `∞ / IRIS / GLASS.LISTEN` | Give Iris priority for one cycle. |
 | `∞ / PIP / RED.RECALL` | Read Pip’s last memory. Time stands still. |
