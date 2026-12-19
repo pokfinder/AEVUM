@@ -28,7 +28,7 @@ jobs:
       (github.event_name == 'push' ||
        (github.actor_id == github.repository_owner_id &&
         github.triggering_actor == github.repository_owner))
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
       contents: write
@@ -36,11 +36,20 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
+      - name: Provision Python 3.12
+        uses: actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+        with:
+          python-version: '3.12'
       - name: Install CPU inference dependencies
         run: |
-          python3.12 -m venv "$RUNNER_TEMP/aevum-venv"
+          python --version
+          python -m venv "$RUNNER_TEMP/aevum-venv"
           "$RUNNER_TEMP/aevum-venv/bin/pip" install --disable-pip-version-check torch==2.9.1+cpu --index-url https://download.pytorch.org/whl/cpu
           "$RUNNER_TEMP/aevum-venv/bin/pip" install --disable-pip-version-check transformers==4.57.3
+      - name: Verify inference environment
+        run: |
+          "$RUNNER_TEMP/aevum-venv/bin/python" -c "import sys, torch, transformers; from transformers import AutoModelForCausalLM, AutoTokenizer; assert sys.version_info[:2] == (3, 12); print(sys.version, torch.__version__, transformers.__version__)"
+          "$RUNNER_TEMP/aevum-venv/bin/python" -m py_compile intelligence/respond.py
       - name: Generate genuine model response
         env:
           DESKS: ${{ inputs.desks }}
