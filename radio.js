@@ -55,7 +55,15 @@ function station(root = __dirname) {
          image.readUInt32BE(16)*2!==image.readUInt32BE(20)*3) throw Error('The observatory needs its 3:2 PNG.');
       photo='data:image/png;base64,'+image.toString('base64');
     }
+    const journalDir=path.join(root,'intelligence','journal');
+    const json=p=>JSON.parse(read(p));
+    const journal=fs.existsSync(journalDir)?fs.readdirSync(journalDir).filter(n=>/^\d{1,20}\.json$/.test(n)).map(n=>json('intelligence/journal/'+n)):[];
+    const portraitPath=path.join(root,'intelligence','portraits','ada.jpg');
+    const portrait=fs.existsSync(portraitPath)?'url("data:image/jpeg;base64,'+fs.readFileSync(portraitPath).toString('base64')+'")':'none';
+    const snapshot={journal,wishlist:json('embodiment/wishlist.json'),roadmap:json('economy/roadmap.json')};
     const parts = {
+      command:read('src/command.js'),commandStyle:read('src/command.css').replace('/*@portrait*/',portrait),
+      snapshot:JSON.stringify(snapshot).replaceAll('<','\\u003c'),
       desks:read('src/desks.js'),world:read('src/world.js'),atlas:read('src/atlas.js'),
       room:read('src/room.js'),style:read('src/room.css'),scene:photo?'photo':'schematic',
       studies:read('src/studies.js'),researchStyle:read('src/studies.css'),

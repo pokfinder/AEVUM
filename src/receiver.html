@@ -105,6 +105,7 @@ footer{flex-wrap:wrap;gap:0}
 :root{--scene:/*@photo*/}
 /*@style*/
 /*@researchStyle*/
+/*@commandStyle*/
 </style>
 </head>
 <body class="/*@scene*/">
@@ -134,11 +135,13 @@ footer{flex-wrap:wrap;gap:0}
     AEVUM
   </div>
   <nav id="primary" aria-label="Observatory">
+    <button id="commandTab" data-action="section" data-value="command">Command</button>
     <button id="casesTab" data-action="section" data-value="cases">Research</button>
     <button id="planTab" data-action="section" data-value="plan">Launchpad</button>
     <button id="radioTab" data-action="section" data-value="radio">Radio</button>
   </nav>
 </header>
+<main id="command" hidden></main>
 <main id="cases">
   <div class="mast studybar">
     <h1>Crypto security</h1>
@@ -207,6 +210,8 @@ footer{flex-wrap:wrap;gap:0}
 /*@atlas*/
 /*@research*/
 const seed = /*@seed*/;
+const commandSnapshot = /*@snapshot*/;
+/*@command*/
 
 'use strict';
 const A=Aevum, $=id=>document.getElementById(id), pad=A.pad;
@@ -373,7 +378,7 @@ function startOver(record) {
   save();
 }
 const commands={
-  desk:openDesk, mode:changeMode, ledger, instrument,
+  desk:openDesk, mode:changeMode, ledger, instrument, commandRun:CommandCenter.show,
   assign:()=>compose(words(w.people[selection].name,w.people[selection].skill)),
   clock:()=>send(w.still?'WHITE.WAKE':'WHITE.STILL'),
   advance:()=>send(w.still?'WHITE.WAKE':'WHITE.TURN'),close:()=>modal.close(),

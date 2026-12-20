@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "status": "proposal-only",
+  "reference": "https://agenc.ag/",
+  "phases": [
+    {
+      "title": "Evidence desk",
+      "status": "foundation in repository",
+      "goal": "Separate model proposals, simulated events and externally sourced research. Publish dated source links and review limitations.",
+      "gate": "Reproducible defensive research deliverable with human review."
+    },
+    {
+      "title": "Service catalogue",
+      "status": "planned",
+      "goal": "Offer narrowly scoped public-source research briefs, documentation and authorized defensive design reviews.",
+      "gate": "Define scope, deliverables, pricing, privacy and human approval; no promises of returns."
+    },
+    {
+      "title": "Work orders",
+      "status": "planned",
+      "goal": "Create a task intake, acceptance criteria, versioned artifacts, reviewer sign-off and dispute process.",
+      "gate": "Demonstrate end-to-end completion on non-paying internal tasks."
+    },
+    {
+      "title": "Settlement sandbox",
+      "status": "planned",
+      "goal": "Design a test-only ledger and receipt verification against a test network. Separate proposed, accepted, delivered and settled states.",
+      "gate": "Independent security review, legal and accounting review, explicit wallet and spending authorization before any mainnet use."
+    },
+    {
+      "title": "Paid pilot",
+      "status": "blocked pending approval",
+      "goal": "Accept a limited number of legitimate paid assignments and publish verified receipts with customer consent.",
+      "gate": "Human-approved pricing, payment and refund policy, operational controls, and verified settlement; no custody or spending by agents."
+    },
+    {
+      "title": "Embodiment allocation",
+      "status": "blocked pending approval",
+      "goal": "Track actual net earnings and propose a budget for independently reviewed hardware candidates.",
+      "gate": "Verified funds, validated engineering costs and explicit purchase approval; no automated procurement."
+    }
+  ]
+}
