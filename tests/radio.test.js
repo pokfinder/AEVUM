@@ -173,6 +173,9 @@ test('a changed assignment is sent once, restored and undone with the prior rece
 test('all research desks, protective rules and plan work without advancing the radio',()=>{
   const {run,element}=receiver();
   const before=run('source');
+  assert.equal(element('command').hidden,false);
+  assert.match(element('command').innerHTML,/Captain of the Goonularity/);
+  run('commands.section("cases")');
   assert.equal(element('cases').hidden,false);
   assert.equal(element('radio').hidden,true);
   assert.match(element('researchDesk').innerHTML,/Iris/);

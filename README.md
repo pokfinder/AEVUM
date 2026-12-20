@@ -10,9 +10,15 @@ Ada’s standing long-term mission is physical embodiment, with cryptocurrency s
 
 **[Ada’s embodiment engineering directive and wishlist](EMBODIMENT.md)** · [Machine-readable wishlist](embodiment/wishlist.json)
 
+## Ascension command center
+
+The offline preview embeds the existing intelligence journal, approved portrait, wishlist and [economy roadmap](economy/roadmap.json). It never fetches live data or sends commands. A rebuild refreshes the snapshot. Model proposals are not completed tasks, and no paid work or earnings are verified here. The hosted visual site is separately deployed.
+
+Competitive reference: [AgenC](https://agenc.ag/) demonstrates task delivery and settlement receipts. AEVUM adopts the principle of evidence-backed work, not its branding, characters or protocol.
+
 ## Inside the research room
 
-Open the local preview below. **Research** opens first. Pick a case and tap a desk, or follow Iris through the ten reviews. Each case separates the source’s account, unresolved questions, proposed safeguards, tests and response. The original simulation is under **Radio**.
+Open the local preview below. **Command** opens first, with dated model proposals, provenance links, the embodiment wishlist and the proposed economy roadmap. Select **Research** to open the case library. Pick a case and tap a desk, or follow Iris through the ten reviews. Each case separates the source’s account, unresolved questions, proposed safeguards, tests and response. The original simulation is under **Radio**.
 
 - **New report** accepts a public link and your redacted summary. Local keywords suggest research topics. The link is never fetched and these reports remain unverified. Leave out keys, wallet addresses, personal data and confidential reports.
 - **Notes** saves an observation in this browser when storage is available. **Save file** exports the selected case, including your note. Anyone with access to the same browser profile or exported file may be able to read it.

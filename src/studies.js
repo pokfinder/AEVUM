@@ -27,14 +27,16 @@ const Studies=(()=>{
     buildFloor(true);
     $('casePicker').onchange=()=>pick($('casePicker').value);
     section('cases');
+    section('command');
   }
   function section(value){
-    for(const id of ['radio','cases','plan']){
+    for(const id of ['command','radio','cases','plan']){
       $(id).hidden=id!==value;
       $(id+'Tab').setAttribute?.('aria-pressed',String(id===value));
     }
     $('radioFooter').hidden=value!=='radio';
-    $('studyFooter').hidden=value==='radio';
+    $('studyFooter').hidden=value==='radio'||value==='command';
+    if(value==='command') CommandCenter.show();
     if(value==='plan') renderPlan();
     if(value==='cases') renderCases();
     if(modal.open) modal.close();

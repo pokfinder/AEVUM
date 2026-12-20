@@ -1,0 +1,30 @@
+/* AEVUM's own observatory palette, not a marketplace clone. */
+#command[hidden]{display:none}
+#primary{flex-wrap:wrap;gap:clamp(10px,2vw,28px)}
+#primary button[aria-pressed=true]{color:var(--gold);text-decoration:underline;text-underline-offset:6px}
+.cmdHero{display:grid;grid-template-columns:minmax(150px,30%) 1fr;min-height:290px;border:1px solid var(--rule);margin:26px 0 16px;background:linear-gradient(120deg,#111b20,#0a1014 70%);overflow:hidden}
+.cmdPortrait{background-image:/*@portrait*/;background-size:cover;background-position:center 30%;min-height:250px;border-right:1px solid var(--rule);background-color:#161b1e}
+.cmdIntro{padding:clamp(20px,4vw,48px);align-self:center}
+.cmdIntro h1{font-size:clamp(36px,6vw,72px);margin:10px 0}
+.cmdIntro p{max-width:48ch;margin:10px 0}
+.cmdRank{color:var(--gold);font:16px var(--serif)}
+.cmdNotice{border-left:2px solid var(--gold);background:#151a1b;padding:14px 18px;margin:16px 0;color:var(--muted);font-size:14px}
+.cmdNotice strong{color:var(--cream)}
+.cmdMetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--rule);margin:24px 0}
+.cmdMetrics>div{padding:16px 12px;border-right:1px solid var(--rule)}
+.cmdMetrics>div:last-child{border-right:0}
+.cmdMetrics strong{display:block;font:clamp(19px,2.6vw,30px) var(--serif);margin-top:8px;overflow-wrap:anywhere}
+.cmdSection{padding:26px 0;border-bottom:1px solid var(--rule)}
+.cmdSection h2{margin:8px 0 14px}
+.cmdRuns,.cmdLinks{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0}
+.cmdRuns button{font:12px var(--mono);overflow-wrap:anywhere;text-align:left}
+.cmdRuns button[aria-pressed=true]{background:#29251f;border-color:var(--gold)}
+.cmdLinks a{color:var(--gold);font-size:14px;min-height:32px}
+.cmdTransmission{border:1px solid var(--rule);padding:20px;background:#11191e;margin:12px 0 18px;overflow-wrap:anywhere}
+.cmdTransmission blockquote{font:clamp(20px,3vw,28px)/1.4 var(--serif);margin:12px 0;white-space:pre-wrap}
+.cmdGrid,.cmdRoad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.cmdCaps{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cmdDesk{padding:16px;border:1px solid var(--rule);background:var(--panel);overflow-wrap:anywhere}
+.cmdDesk h3{margin:8px 0;font-size:24px}
+.cmdDesk p{margin:8px 0;white-space:pre-wrap}
+@media(max-width:680px){header{align-items:flex-start;flex-direction:column;gap:4px}.cmdHero{grid-template-columns:1fr}.cmdPortrait{min-height:220px;max-height:270px;border-right:0;border-bottom:1px solid var(--rule);background-size:contain;background-repeat:no-repeat}.cmdMetrics,.cmdCaps{grid-template-columns:repeat(2,minmax(0,1fr))}.cmdGrid:not(.cmdCaps),.cmdRoad{grid-template-columns:1fr}.cmdIntro .actions button{flex:1 1 auto}}
